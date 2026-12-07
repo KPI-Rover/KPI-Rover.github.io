@@ -7,29 +7,53 @@ import styles from './styles.module.css';
 
 // Назви вузлів збірки (як у Fusion) -> підписи для користувача
 const NAMES = [
-  [/^Motor/, 'Мотор-модуль (JGB37-520 + кронштейн + колесо)'],
-  [/^L298N/, 'Драйвер моторів L298N'],
-  [/^Battery/, 'Акумулятор 4×21700 у корпусі'],
-  [/^Plywood-A5/, 'Плита L1 (фанера 6 мм)'],
-  [/^Plywood-2/, 'Плита L2 (фанера 3 мм)'],
-  [/^Plywood-3/, 'Плита L3 (фанера 3 мм)'],
-  [/^Fasteners/, 'Кріплення'],
-  [/^Power/, 'Живлення: розподільник SPL-82 і тумблер'],
-  [/^Chassis controller/, 'Контролер шасі'],
-  [/^RASPBERRY/, 'Raspberry Pi 5 з кулером'],
-  [/^Pi HATs/, 'M.2 HAT+ і Power HAT'],
-  [/^Columns L1-L2/, 'Колони L1–L2 (M3×50)'],
-  [/^Columns L2-L3/, 'Колони L2–L3 (M3×80)'],
-  [/^rpilidar/, 'LiDAR RPLIDAR C1'],
+  [/^Motor/, 'Мотор-модуль (JGB37-520 + кронштейн + колесо)', 'Motor module (JGB37-520 + bracket + wheel)'],
+  [/^L298N/, 'Драйвер моторів L298N', 'L298N motor driver'],
+  [/^Battery/, 'Акумулятор 4×21700 у корпусі', 'Battery 4×21700 in case'],
+  [/^Plywood-A5/, 'Плита L1 (фанера 6 мм)', 'Plate L1 (6 mm plywood)'],
+  [/^Plywood-2/, 'Плита L2 (фанера 3 мм)', 'Plate L2 (3 mm plywood)'],
+  [/^Plywood-3/, 'Плита L3 (фанера 3 мм)', 'Plate L3 (3 mm plywood)'],
+  [/^Fasteners/, 'Кріплення', 'Fasteners'],
+  [/^Power/, 'Живлення: розподільник SPL-82 і тумблер', 'Power: SPL-82 splitter and switch'],
+  [/^Chassis controller/, 'Контролер шасі', 'Chassis controller'],
+  [/^RASPBERRY/, 'Raspberry Pi 5 з кулером', 'Raspberry Pi 5 with cooler'],
+  [/^Pi HATs/, 'M.2 HAT+ і Power HAT', 'M.2 HAT+ and Power HAT'],
+  [/^Columns L1-L2/, 'Колони L1–L2 (M3×50)', 'Columns L1–L2 (M3×50)'],
+  [/^Columns L2-L3/, 'Колони L2–L3 (M3×80)', 'Columns L2–L3 (M3×80)'],
+  [/^rpilidar/, 'LiDAR RPLIDAR C1', 'RPLIDAR C1 LiDAR'],
 ];
 // three.js санітизує імена вузлів (пробіли -> _), повертаємо пробіли
 const norm = (n) => n.replace(/_/g, ' ');
-const nice = (n) => (NAMES.find(([re]) => re.test(norm(n))) || [null, norm(n)])[1];
+const nice = (n, lang) => {
+  const m = NAMES.find(([re]) => re.test(norm(n)));
+  return m ? m[lang === 'en' ? 2 : 1] : norm(n);
+};
+
+const UI = {
+  uk: {
+    loading: 'Завантаження 3D-моделі…',
+    failed: 'Не вдалося завантажити 3D-модель',
+    hint: 'ЛКМ — обертати · колесо — масштаб · ПКМ — зсув',
+    all: 'Усі шари',
+    explode: 'Розібрати',
+    assemble: 'Зібрати',
+    rotate: 'Автоповорот',
+  },
+  en: {
+    loading: 'Loading 3D model…',
+    failed: 'Failed to load the 3D model',
+    hint: 'Left drag — rotate · wheel — zoom · right drag — pan',
+    all: 'All levels',
+    explode: 'Explode',
+    assemble: 'Assemble',
+    rotate: 'Auto-rotate',
+  },
+};
 
 const LEVELS = [
-  ['Level-1', 'L1 — шасі'],
-  ['Level-2', 'L2 — Raspberry Pi'],
-  ['Level-3', 'L3 — LiDAR'],
+  ['Level-1', 'L1 — шасі', 'L1 — chassis'],
+  ['Level-2', 'L2 — Raspberry Pi', 'L2 — Raspberry Pi'],
+  ['Level-3', 'L3 — LiDAR', 'L3 — LiDAR'],
 ];
 
 // Розліт у метрах (Y — вгору) при explode = 1
@@ -49,10 +73,11 @@ function groupOffset(rawName, level, center) {
   return v;
 }
 
-export default function Viewer({url, height}) {
+export default function Viewer({url, height, lang = 'uk'}) {
+  const t = UI[lang] || UI.uk;
   const mountRef = useRef(null);
   const api = useRef({});
-  const [status, setStatus] = useState('Завантаження 3D-моделі…');
+  const [status, setStatus] = useState(t.loading);
   const [hover, setHover] = useState(null);
   const [explode, setExplode] = useState(0);
   const [rotate, setRotate] = useState(true);
@@ -158,9 +183,9 @@ export default function Viewer({url, height}) {
         setStatus(null);
       },
       (e) => {
-        if (e.total) setStatus(`Завантаження 3D-моделі… ${Math.round((e.loaded / e.total) * 100)}%`);
+        if (e.total) setStatus(`${t.loading} ${Math.round((e.loaded / e.total) * 100)}%`);
       },
-      () => setStatus('Не вдалося завантажити 3D-модель'),
+      () => setStatus(t.failed),
     );
 
     // Підсвічування деталі під курсором
@@ -188,7 +213,7 @@ export default function Viewer({url, height}) {
         if (hovered) setHighlight(hovered, false);
         if (g) setHighlight(g, true);
         hovered = g;
-        setHover(g ? nice(g.name) : null);
+        setHover(g ? nice(g.name, lang) : null);
       }
     };
     const isShown = (o) => {
@@ -281,25 +306,25 @@ export default function Viewer({url, height}) {
       <div className={styles.frame} style={{height}} ref={mountRef}>
         {status && <div className={styles.status}>{status}</div>}
         {hover && <div className={styles.label}>{hover}</div>}
-        <div className={styles.hint}>ЛКМ — обертати · колесо — масштаб · ПКМ — зсув</div>
+        <div className={styles.hint}>{t.hint}</div>
       </div>
       <div className={styles.controls}>
         <div className={styles.group}>
           <button type="button" className={clsx(styles.btn, allOn && styles.active)} onClick={all}>
-            Усі шари
+            {t.all}
           </button>
-          {LEVELS.map(([k, label]) => (
+          {LEVELS.map(([k, uk, en]) => (
             <button
               key={k}
               type="button"
               className={clsx(styles.btn, !allOn && visible[k] && styles.active)}
               onClick={() => only(k)}>
-              {label}
+              {lang === 'en' ? en : uk}
             </button>
           ))}
         </div>
         <label className={styles.group}>
-          Розібрати
+          {t.explode}
           <input
             className={styles.slider}
             type="range"
@@ -311,11 +336,11 @@ export default function Viewer({url, height}) {
           />
         </label>
         <button type="button" className={styles.btn} onClick={() => setExplode(explode > 0.5 ? 0 : 1)}>
-          {explode > 0.5 ? 'Зібрати' : 'Розібрати'}
+          {explode > 0.5 ? t.assemble : t.explode}
         </button>
         <label className={styles.group}>
           <input type="checkbox" checked={rotate} onChange={(e) => setRotate(e.target.checked)} />
-          Автоповорот
+          {t.rotate}
         </label>
       </div>
     </div>

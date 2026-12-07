@@ -1,13 +1,13 @@
 ---
 sidebar_position: 3
 ---
-# The project roadmap
+# Дорожня карта проєкту
 
-|#| Step|Description|
+|#| Етап|Опис|
 |--- | --- |--- |
-| 1 | **Development of the robot chassis** | - Creation of an easy-to-manufacture chassis design with four motors, each equipped with an encoder for measuring the speed of rotation of the wheels. <br/> - Development of a motor controller based on STM32 with control via a serial interface. |
-| 2 | **Integration of ROS2 and control via Bluetooth Gamepad** | Setting up the minimum configuration of ROS2 on Raspberry Pi to control the robot chassis using a standard Bluetooth joystick. |
-| 3 | **Launching indoor navigation using lidar** | Selecting and configuring one of the ROS2 frameworks to create a map of the room and autonomous movement between points A and B. |
-| 4 | **Launching outdoor navigation using GPS** | Selecting and configuring one of the ROS2 frameworks that will provide autonomous navigation along specified waypoints using GPS. |
-| 5 | **Implementation of indoor navigation using only the camera** | Selection of an appropriate framework for implementing navigation using only the camera to create a room map and autonomous movement. |
-| 6 | **Launch of profile projects** | Start of work on specialized projects based on a ready-made robot platform with expansion of its capabilities. |
+| 1 | **Розробка шасі робота** | - Створення простої у виготовленні конструкції шасі з чотирма моторами, кожен з енкодером для вимірювання швидкості обертання коліс. <br/> - Розробка контролера моторів на STM32 з керуванням через послідовний інтерфейс. |
+| 2 | **Інтеграція ROS2 і керування Bluetooth-геймпадом** | Налаштування мінімальної конфігурації ROS2 на Raspberry Pi для керування шасі робота стандартним Bluetooth-джойстиком. |
+| 3 | **Навігація в приміщенні за допомогою лідара** | Вибір і налаштування одного з фреймворків ROS2 для побудови карти приміщення й автономного руху між точками A і B. |
+| 4 | **Навігація на відкритій місцевості за GPS** | Вибір і налаштування одного з фреймворків ROS2 для автономної навігації за заданими точками маршруту за допомогою GPS. |
+| 5 | **Навігація в приміщенні лише за камерою** | Вибір фреймворку для навігації лише за камерою: побудова карти приміщення й автономний рух. |
+| 6 | **Запуск профільних проєктів** | Початок роботи над спеціалізованими проєктами на основі готової платформи з розширенням її можливостей. |

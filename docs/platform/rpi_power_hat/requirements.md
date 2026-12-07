@@ -1,16 +1,16 @@
-# Requirements for the Raspberry Pi Power HAT
+# Вимоги до Raspberry Pi Power HAT
 
-1. The board should be designed as a HAT (Hardware Attached on Top) module. The board should meet all requirements except for the presence of EEPROM. Requirements: [https://github.com/raspberrypi/hats/blob/master/designguide.md](https://github.com/raspberrypi/hats/blob/master/designguide.md)
-2. The board should be based on the AP64500SP DC-DC converter ([https://www.diodes.com/assets/Datasheets/AP64500.pdf](https://www.diodes.com/assets/Datasheets/AP64500.pdf))
-3. The board should provide an output voltage of 5.1V and a current of 5A.
-4. Power to the Raspberry Pi should be supplied through the 40-pin connector. All GND pins should be connected together. Both +5V pins should be used.
-5. The board should have an additional +5V output connector to allow its use separately for powering other devices.
-6. Screw terminal blocks should be used for power input and for the additional +5V output.
-7. The board should have protection against reverse polarity connection of the power source.
-8. The board should have additional protection against overvoltage.
-9. The board should have a serial interface connector at TTL levels. It will be used to connect to the chassis controller. Connector type: JST PH.
-10. The board should have serial interface and I2C interface connectors for connecting a GPS sensor with a compass. Connector types: JST PH.
-11. The board should have a green LED connected to +5V to indicate the presence of power.
-12. The printed circuit board should be designed using KiCad EDA (https://www.kicad.org/).
-13. All components of the board should be available for order on the website: https://www.lcsc.com/
-14. All KiCAD library components shoul have field ``LCSC`` that is used to make order.
+1. Плату слід виконати як модуль HAT (Hardware Attached on Top). Плата має відповідати всім вимогам, крім наявності EEPROM. Вимоги: [https://github.com/raspberrypi/hats/blob/master/designguide.md](https://github.com/raspberrypi/hats/blob/master/designguide.md)
+2. Плата має бути побудована на DC-DC перетворювачі AP64500SP ([https://www.diodes.com/assets/Datasheets/AP64500.pdf](https://www.diodes.com/assets/Datasheets/AP64500.pdf)).
+3. Плата має забезпечувати вихідну напругу 5.1 В і струм 5 А.
+4. Живлення на Raspberry Pi має подаватися через 40-контактний роз'єм. Усі контакти GND мають бути з'єднані разом. Слід використовувати обидва контакти +5V.
+5. Плата має мати додатковий вихідний роз'єм +5V, щоб її можна було окремо використовувати для живлення інших пристроїв.
+6. Для входу живлення та додаткового виходу +5V слід використовувати гвинтові клемники.
+7. Плата має мати захист від переплутування полярності джерела живлення.
+8. Плата має мати додатковий захист від перенапруги.
+9. Плата має мати роз'єм послідовного інтерфейсу з рівнями TTL. Він використовуватиметься для підключення до контролера шасі. Тип роз'єму: JST PH.
+10. Плата має мати роз'єми послідовного інтерфейсу та інтерфейсу I2C для підключення GPS-датчика з компасом. Тип роз'ємів: JST PH.
+11. Плата має мати зелений світлодіод, підключений до +5V, для індикації наявності живлення.
+12. Друковану плату слід розробити в KiCad EDA (https://www.kicad.org/).
+13. Усі компоненти плати мають бути доступні для замовлення на сайті https://www.lcsc.com/
+14. Усі компоненти бібліотеки KiCAD мають містити поле ``LCSC``, за яким робиться замовлення.

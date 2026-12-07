@@ -1,0 +1,38 @@
+{
+  "name": "battery",
+  "groups": {
+    "body": {
+      "match": "Battery:1\\+Case - Body"
+    },
+    "ins_top": {
+      "match": "heat_set_insert.*case top",
+      "label": "M3×5.7"
+    },
+    "ins_bot": {
+      "match": "heat_set_insert.*case bottom",
+      "label": "M3×5.7"
+    }
+  },
+  "steps": [
+    {
+      "id": "1-inserts-top",
+      "view": [
+        1,
+        -1.25,
+        1.05
+      ],
+      "show": [
+        "body"
+      ],
+      "new": {
+        "ins_top": 25
+      },
+      "axesFrom": [
+        "ins_top"
+      ],
+      "box": [
+        "ins_top"
+      ]
+    }
+  ]
+}

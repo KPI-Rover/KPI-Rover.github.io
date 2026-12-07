@@ -1,0 +1,9 @@
+{
+  "homepage.join": {
+    "message": "Join the project"
+  },
+  "homepage.tagline": {
+    "message": "Developing a robotic platform",
+    "description": "Homepage tagline (siteConfig.tagline)"
+  }
+}

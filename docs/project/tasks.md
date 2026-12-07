@@ -4,70 +4,70 @@ sidebar_position: 2
 
 import YouTubeVideo from '@site/src/components/youtube';
 
-# Tasks
-Here you can find a list of tasks that you can choose for yourself.
+# Задачі
+Тут наведено перелік задач, які ви можете обрати для себе.
 
-## Electronics development
+## Розробка електроніки {#electronics-development}
 
-We are looking for students who are willing to participate in development of printed circuit boards.
-For development these boards we use [**KiCAD**](https://www.kicad.org/)
+Шукаємо студентів, готових долучитися до розробки друкованих плат.
+Для розробки плат ми використовуємо [**KiCAD**](https://www.kicad.org/).
 
-### Raspberry Pi power board
-Raspberry PI power from the battery needs to have stable and quite powerful DC-DC converter.
+### Плата живлення Raspberry Pi {#raspberry-pi-power-board}
+Щоб живити Raspberry Pi від акумулятора, потрібен стабільний і досить потужний DC-DC перетворювач.
 
-We have already developed the first prorotype:
+Перший прототип ми вже розробили:
 
 ![RPI HAT](../platform/rpi_power_hat/img/rpihat_v1.png)
 
-But as expected mistakes were made and wishes were expressed for an improvement.
+Але, як і очікувалося, були помилки й побажання щодо покращення.
 
-### Chassis controller
+### Контролер шасі {#chassis-controller}
 
-A chassis controller is required to control the robot's motors. Currently, we're using [BeagleBone Blue](https://www.beagleboard.org/boards/beaglebone-blue). But it's too expensive and impossible to buy lately. That's why we want to develop our own controller on STM32 base.
+Для керування моторами робота потрібен контролер шасі. Зараз ми використовуємо [BeagleBone Blue](https://www.beagleboard.org/boards/beaglebone-blue). Але він надто дорогий, і останнім часом його неможливо купити. Тому ми хочемо розробити власний контролер на базі STM32.
 
-**Main features:**
-* Control of four DC motors 
-* Reading motor encoder readings
-* Accelerometer reading and calibration
-* Compass reading and calibration
-* GPS module data reading
-* PID wheel speed regulator
-* Ethernet interface for receiving control commands
-* PWM outputs for servomotor control.
+**Основні функції:**
+* Керування чотирма моторами постійного струму
+* Зчитування показів енкодерів моторів
+* Зчитування й калібрування акселерометра
+* Зчитування й калібрування компаса
+* Зчитування даних GPS-модуля
+* ПІД-регулятор швидкості коліс
+* Інтерфейс Ethernet для отримання команд керування
+* ШІМ-виходи для керування сервомоторами
 
-Functional diagram: [Архітектура системи](../platform/overview/overview.md).
+Функціональна схема: [Архітектура системи](../platform/overview/overview.md).
 
-At the first stage, since there is a risk of making plenty of mistakes, we're planning to develop the board as a STM32-Discovery expansion board. Then, when we have gained experience, we're going to develop a full-fledged board with STM32 microcontroller installed on it.
+На першому етапі, оскільки є ризик наробити багато помилок, ми плануємо розробити плату як плату розширення для STM32-Discovery. Потім, набувши досвіду, розробимо повноцінну плату з встановленим на ній мікроконтролером STM32.
 
-## Embedded software development
+## Розробка вбудованого програмного забезпечення {#embedded-software-development}
 
-The chassis controller requires a STM32 software. We're looking for a students team, who will participate in it's development.
-See the chassis design task description for basic functionality.
+Контролеру шасі потрібне програмне забезпечення для STM32. Шукаємо команду студентів, які візьмуть участь у його розробці.
+Базову функціональність дивіться в описі задачі з розробки шасі.
 
-## Robot design development
-At the first stage, we've decided to make the design as simple as possible, so that the assembly wouldn't reqiure special tools and the materials could be purchased easily and inexpensively. Therefore, our robot now looks like this: 
+## Розробка конструкції робота {#robot-design-development}
+На першому етапі ми вирішили зробити конструкцію якомога простішою, щоб для збирання не потрібні були спеціальні інструменти, а матеріали можна було легко й недорого купити. Тому зараз наш робот виглядає так:
 ![KPI Rover](./img/kpi_rover.png)
 
-In this design, the main disadvantage of this robot - he cannot be used in bad weather conditions. Also, the chassis has poor cross-country ability due to lack of suspension.
+Головний недолік цієї конструкції: робота не можна використовувати за поганої погоди. Також шасі має погану прохідність через відсутність підвіски.
 
-We're looking for students, who can design, print and assemble a modern robot chassis for this project.
+Шукаємо студентів, які зможуть спроєктувати, надрукувати й зібрати сучасне шасі робота для цього проєкту.
 
-Here's an example of a good open source project:
+Ось приклад хорошого відкритого проєкту:
 
 <YouTubeVideo videoId="90HxqwZaWRA" />
 
-## DevOps and Dev Process
+## DevOps і процес розробки {#devops-and-dev-process}
 
-The number of project participants is growing. The amount of source code and it's complexity is also increasing. Therefore, to simplify the development process and prevent changes from software breaking, we need to:
-1. **Describe the development process:**
-   * How to join the project.
-   * How to create a task?
-   * How to create a working branch?
-   * How to create a PR?
-   * Commit requirements
-   * Code style requirements
-   * Unit tests coverage requirements
-   * Static code analysis requirements
-   * etc.
-2. **Configure CI using GitHub Actions**
-3. **Configure Release process using GitHub Packages**
+Кількість учасників проєкту зростає. Обсяг вихідного коду та його складність теж збільшуються. Тому, щоб спростити процес розробки й не допустити, щоб зміни ламали програмне забезпечення, потрібно:
+1. **Описати процес розробки:**
+   * Як долучитися до проєкту.
+   * Як створити задачу?
+   * Як створити робочу гілку?
+   * Як створити PR?
+   * Вимоги до комітів
+   * Вимоги до стилю коду
+   * Вимоги до покриття модульними тестами
+   * Вимоги до статичного аналізу коду
+   * тощо.
+2. **Налаштувати CI за допомогою GitHub Actions**
+3. **Налаштувати процес випуску за допомогою GitHub Packages**

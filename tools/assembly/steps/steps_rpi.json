@@ -1,0 +1,199 @@
+{
+  "name": "rpi",
+  "groups": {
+    "plate": {
+      "match": "\\+Plywood-2:1$"
+    },
+    "screws_bottom": {
+      "match": "Level-2.*ISO 7045 - M2\\.5 x 6",
+      "zmax": 80,
+      "label": "M2.5×6"
+    },
+    "screws_top": {
+      "match": "Level-2.*ISO 7045 - M2\\.5 x 6",
+      "zmin": 80,
+      "label": "M2.5×6"
+    },
+    "so10": {
+      "match": "standoff_FF_M2\\.5x10",
+      "label": "M2.5×10"
+    },
+    "so24": {
+      "match": "standoff_MF_M2\\.5x24",
+      "label": "M2.5×24"
+    },
+    "so12": {
+      "match": "standoff_MF_M2\\.5x12",
+      "label": "M2.5×12"
+    },
+    "cooler": {
+      "match": "RASPBERRY_PI_5\\+cooler v2 v2:1$"
+    },
+    "rpi": {
+      "match": "Level-2.*RASPBERRY_PI_5"
+    },
+    "hatplus": {
+      "match": "Raspberry_Pi_M2_HAT_plus"
+    },
+    "powerhat": {
+      "match": "rpi_power_hat"
+    }
+  },
+  "axes": [
+    [
+      -70,
+      -64
+    ],
+    [
+      -70,
+      -15
+    ],
+    [
+      -12,
+      -64
+    ],
+    [
+      -12,
+      -15
+    ]
+  ],
+  "steps": [
+    {
+      "id": "1-cooler",
+      "show": [
+        "rpi"
+      ],
+      "new": {
+        "cooler": 30
+      },
+      "axes": false
+    },
+    {
+      "id": "2-base-standoffs",
+      "show": [
+        "plate"
+      ],
+      "new": {
+        "so10": 25,
+        "screws_bottom": -25
+      },
+      "xray": [
+        "plate"
+      ],
+      "box": [
+        "so10",
+        "screws_bottom"
+      ],
+      "frame": [
+        "so10",
+        "screws_bottom"
+      ],
+      "pad": 40
+    },
+    {
+      "id": "3-pi",
+      "show": [
+        "plate",
+        "so10",
+        "screws_bottom"
+      ],
+      "new": {
+        "rpi": 25,
+        "cooler": 25,
+        "so24": 55
+      },
+      "box": [
+        "so24"
+      ],
+      "frame": [
+        "so10",
+        "screws_bottom",
+        "rpi",
+        "cooler",
+        "so24"
+      ]
+    },
+    {
+      "id": "4-hat-plus",
+      "show": [
+        "plate",
+        "so10",
+        "screws_bottom",
+        "rpi",
+        "cooler",
+        "so24"
+      ],
+      "new": {
+        "hatplus": 30
+      },
+      "frame": [
+        "so10",
+        "screws_bottom",
+        "rpi",
+        "cooler",
+        "so24",
+        "hatplus"
+      ]
+    },
+    {
+      "id": "5-power-hat",
+      "show": [
+        "plate",
+        "so10",
+        "screws_bottom",
+        "rpi",
+        "cooler",
+        "so24",
+        "hatplus"
+      ],
+      "new": {
+        "so12": 25,
+        "powerhat": 50
+      },
+      "box": [
+        "so12"
+      ],
+      "frame": [
+        "so10",
+        "screws_bottom",
+        "rpi",
+        "cooler",
+        "so24",
+        "hatplus",
+        "so12",
+        "powerhat"
+      ]
+    },
+    {
+      "id": "6-screws",
+      "show": [
+        "plate",
+        "so10",
+        "screws_bottom",
+        "rpi",
+        "cooler",
+        "so24",
+        "hatplus",
+        "so12",
+        "powerhat"
+      ],
+      "new": {
+        "screws_top": 25
+      },
+      "box": [
+        "screws_top"
+      ],
+      "frame": [
+        "so10",
+        "screws_bottom",
+        "rpi",
+        "cooler",
+        "so24",
+        "hatplus",
+        "so12",
+        "powerhat",
+        "screws_top"
+      ]
+    }
+  ]
+}

@@ -1,13 +1,12 @@
 ---
 sidebar_position: 1
 ---
-# About the project
+# Про проєкт
 
-Do you think that making a robot is difficult and expensive? No, it’s not entirely true. Yes, creating a robot from scratch requires a lot of knowledge. But modern frameworks can significantly speed up this process. The most time and effort is spent creating a platform — the physical design of the robot, selecting or developing electronics, and setting up the first movements.
+Думаєте, що зробити робота складно й дорого? Це не зовсім так. Так, створення робота з нуля потребує багато знань. Але сучасні фреймворки значно пришвидшують цей процес. Найбільше часу й зусиль іде на створення платформи — фізичної конструкції робота, вибір або розробку електроніки та налаштування перших рухів.
 
-The goal of this project is to create a robot platform that can be easily repeated and assembled independently. Having a ready-made platform should lower the threshold for entering the exciting world of robotics. The complexity of the first steps can scare off many interested parties, but if a person has a platform that can work in just a few days, it will definitely attract more interested parties.
+Мета проєкту — створити платформу робота, яку легко повторити й зібрати самостійно. Готова платформа має знизити поріг входу в захопливий світ робототехніки. Складність перших кроків може відлякати багатьох зацікавлених, але якщо людина має платформу, яку можна запустити за кілька днів, це точно приверне більше охочих.
 
-Imagine: in a few days you assemble a robot that, like a robot vacuum cleaner, can map your house and move around it from point A to point B, avoiding obstacles. Interesting, right?
+Уявіть: за кілька днів ви збираєте робота, який, як робот-пилосос, будує карту вашого дому й переміщується ним з точки A в точку B, оминаючи перешкоди. Цікаво, правда?
 
-The next goal of this project is to create a student community around this platform that will develop it and carry out their own projects based on it, expanding and scaling its capabilities.
-
+Наступна мета проєкту — створити навколо цієї платформи студентську спільноту, яка розвиватиме її та реалізовуватиме на її основі власні проєкти, розширюючи й масштабуючи її можливості.

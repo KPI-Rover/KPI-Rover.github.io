@@ -1,0 +1,22 @@
+{
+  "title": {
+    "message": "KPI Rover",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "KPI Rover",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Проєкт": {
+    "message": "Project",
+    "description": "Navbar item with label Проєкт"
+  },
+  "item.label.Платформа": {
+    "message": "Platform",
+    "description": "Navbar item with label Платформа"
+  },
+  "item.label.GitHub": {
+    "message": "GitHub",
+    "description": "Navbar item with label GitHub"
+  }
+}

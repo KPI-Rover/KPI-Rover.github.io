@@ -1,0 +1,326 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Рендер ілюстрацій кроків збірки в стилі інструкцій IKEA: контурні лінії без заливки.
+     Відкривається через render.js (Playwright), який передає parts_*.json і steps_*.json. -->
+<script type="importmap">{"imports": {"three": "./three/build/three.module.js"}}</script>
+<style>body{margin:0;background:#fff}</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+const SS = 2;                 // суперсемплінг
+const OUT_W = 1200, OUT_H = 860;
+const INK = [0.07, 0.07, 0.07], GREY = [0.62, 0.62, 0.62];
+
+function b64(s, T) {
+  const bin = atob(s), u = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return new T(u.buffer);
+}
+
+// Геометрія тіла: неіндексована, з пласкими нормалями (для пошуку ребер за кутом)
+function bodyGeom(b) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(b64(b.pos, Float32Array), 3));
+  g.setIndex(new THREE.BufferAttribute(b64(b.idx, Uint32Array), 1));
+  const f = g.toNonIndexed();
+  f.computeVertexNormals();
+  return f;
+}
+
+// Шейдери першого проходу: нормаль у view-space і ID деталі
+const normalMat = new THREE.ShaderMaterial({
+  vertexShader: `varying vec3 vN; void main(){ vN = normalize(normalMatrix*normal);
+    gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+  fragmentShader: `varying vec3 vN; void main(){ vec3 n = normalize(vN); if(!gl_FrontFacing) n = -n;
+    gl_FragColor = vec4(n*0.5+0.5, 1.0); }`,
+  side: THREE.DoubleSide,
+});
+function idMat(id, isNew, xray) {
+  return new THREE.ShaderMaterial({
+    uniforms: {c: {value: new THREE.Vector3((id % 256) / 255, Math.floor(id / 256) / 255, isNew ? 1 : 0.5)}},
+    vertexShader: `void main(){ gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+    fragmentShader: `uniform vec3 c; void main(){ gl_FragColor = vec4(c, 1.0); }`,
+    side: THREE.DoubleSide,
+  });
+}
+
+// Другий прохід: ребра там, де змінюється ID, нормаль або глибина
+const edgeMat = new THREE.ShaderMaterial({
+  uniforms: {tN: {value: null}, tI: {value: null}, tD: {value: null}, tX: {value: null}, tXI: {value: null},
+    px: {value: new THREE.Vector2()}, r: {value: 1.6}, depthK: {value: 0}, ink: {value: new THREE.Vector3(...INK)},
+    grey: {value: new THREE.Vector3(...GREY)}},
+  vertexShader: `varying vec2 uv0; void main(){ uv0 = uv; gl_Position = vec4(position.xy,0.0,1.0); }`,
+  fragmentShader: `
+    uniform sampler2D tN, tI, tD, tX, tXI; uniform vec2 px; uniform float r, depthK; uniform vec3 ink, grey;
+    varying vec2 uv0;
+    float edgeAt(sampler2D N, sampler2D I, sampler2D D, vec2 uv, out float isNew){
+      vec3 n0 = texture2D(N, uv).xyz*2.0-1.0; vec3 i0 = texture2D(I, uv).xyz; float d0 = texture2D(D, uv).x;
+      float e = 0.0; isNew = i0.z > 0.75 ? 1.0 : 0.0;
+      for (int k = 0; k < 8; k++) {
+        float a = float(k)*0.785398;
+        vec2 o = vec2(cos(a), sin(a))*px*r;
+        vec3 n1 = texture2D(N, uv+o).xyz*2.0-1.0; vec3 i1 = texture2D(I, uv+o).xyz; float d1 = texture2D(D, uv+o).x;
+        bool bg0 = i0.z < 0.25, bg1 = i1.z < 0.25;
+        float ed = 0.0;
+        if (bg0 != bg1) ed = 1.0;
+        else if (!bg0) {
+          if (distance(i0.xy, i1.xy) > 0.001) ed = 1.0;
+          if (dot(n0, n1) < 0.82) ed = 1.0;
+          if (abs(d0-d1)*depthK > 1.2) ed = 1.0;
+        }
+        if (ed > 0.0 && i1.z > 0.75) isNew = 1.0;
+        e = max(e, ed);
+      }
+      return e;
+    }
+    void main(){
+      float nw; float e = edgeAt(tN, tI, tD, uv0, nw);
+      float nx; float ex = edgeAt(tX, tXI, tD, uv0, nx);   // «рентген»-деталі: їхні ребра поверх усього
+      vec3 col = vec3(1.0);
+      if (ex > 0.0) col = grey;
+      if (e > 0.0) col = nw > 0.0 ? ink : grey;
+      gl_FragColor = vec4(col, 1.0);
+    }`,
+  depthTest: false, depthWrite: false,
+});
+
+function makeTarget(w, h, float) {
+  return new THREE.WebGLRenderTarget(w, h, {type: float ? THREE.FloatType : THREE.UnsignedByteType, depthBuffer: true});
+}
+
+// Глибина в текстуру кольору (ортокамера: лінійна), щоб читати її в шейдері
+const depthMat = new THREE.ShaderMaterial({
+  vertexShader: `varying float z; void main(){ vec4 p = modelViewMatrix*vec4(position,1.0); z = -p.z;
+    gl_Position = projectionMatrix*p; }`,
+  fragmentShader: `uniform float near, far; varying float z; void main(){ float t = (z-near)/(far-near);
+    gl_FragColor = vec4(t, 0.0, 0.0, 1.0); }`,
+  uniforms: {near: {value: 0}, far: {value: 1}},
+  side: THREE.DoubleSide,
+});
+
+window.renderStep = async function (parts, spec, step) {
+  const W = OUT_W * SS, H = OUT_H * SS;
+  const renderer = new THREE.WebGLRenderer({antialias: false, preserveDrawingBuffer: true});
+  renderer.setSize(W, H);
+  renderer.setPixelRatio(1);
+
+  const scene = new THREE.Scene(), xscene = new THREE.Scene();
+  const meshes = [];
+  let id = 1;
+  const xray = new Set(step.xray || []);
+  const showAll = [...step.show, ...Object.keys(step.new)];
+  const box = new THREE.Box3();
+  for (const name of showAll) {
+    const off = step.new[name] || 0;
+    const insts = {};
+    for (const b of parts[name]) (insts[b.inst] ||= []).push(b);
+    for (const bodies of Object.values(insts)) {
+      const myId = id++;
+      // {"out": [dx, dy, dz]} — зміщення «назовні»: знак кожної складової = знак центру екземпляра
+      let o = off;
+      if (off && off.out) {
+        const c = new THREE.Box3();
+        for (const b of bodies) { const p = b64(b.pos, Float32Array); for (let i = 0; i < p.length; i += 3) c.expandByPoint(new THREE.Vector3(p[i], p[i + 1], p[i + 2])); }
+        const cc = c.getCenter(new THREE.Vector3());
+        o = off.out.map((d, k) => d * Math.sign(cc.getComponent(k) || 1));
+      }
+      for (const b of bodies) {
+        const g = bodyGeom(b);
+        const m = new THREE.Mesh(g, normalMat);
+        if (Array.isArray(o)) m.position.set(...o); else m.position.z = o;
+        m.userData = {id: myId, isNew: name in step.new, xray: xray.has(name), group: name};
+        (xray.has(name) ? xscene : scene).add(m);
+        meshes.push(m);
+        m.updateMatrixWorld();
+        box.expandByObject(m);
+      }
+    }
+  }
+
+  // Камера: ізометрія з боку роз'ємів, Z вгору
+  const view = new THREE.Vector3(...(step.view || spec.view || [1, -1.25, 1.05])).normalize();
+  const center = box.getCenter(new THREE.Vector3());
+  const radius = box.getSize(new THREE.Vector3()).length();
+  const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, radius * 4);
+  cam.up.set(0, 0, 1);
+  cam.position.copy(center).addScaledVector(view, radius * 2);
+  cam.lookAt(center);
+  cam.updateMatrixWorld();
+  // Обмежувальна рамка в координатах камери -> підгонка кадру
+  const corners = [];
+  const frame = step.frame ? new Set(step.frame) : null;
+  for (const m of meshes) {
+    if (frame && !frame.has(m.userData.group)) continue;
+    const p = m.geometry.attributes.position;
+    for (let i = 0; i < p.count; i += 3) corners.push(new THREE.Vector3().fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld).applyMatrix4(cam.matrixWorldInverse));
+  }
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (const c of corners) { x0 = Math.min(x0, c.x); x1 = Math.max(x1, c.x); y0 = Math.min(y0, c.y); y1 = Math.max(y1, c.y); }
+  const pad = step.pad || 0; x0 -= pad; x1 += pad; y0 -= pad; y1 += pad;   // запас довкола кадру, мм
+  const boxW = step.box ? 0.26 : 0;                 // ліва смуга під рамку з кріпленням
+  const aspect = W / H, margin = 0.06;
+  let sw = (x1 - x0), sh = (y1 - y0);
+  let scale = Math.max(sw / ((1 - boxW - 2 * margin) * aspect), sh / (1 - 2 * margin)); // одиниць на висоту кадру
+  const halfH = scale / 2, halfW = halfH * aspect;
+  const cx = (x0 + x1) / 2 - (boxW * halfW), cy = (y0 + y1) / 2;
+  cam.left = cx - halfW; cam.right = cx + halfW; cam.top = cy + halfH; cam.bottom = cy - halfH;
+  cam.updateProjectionMatrix();
+  const mmPerPx = scale / H;
+
+  const tN = makeTarget(W, H), tI = makeTarget(W, H), tD = makeTarget(W, H, true);
+  const tX = makeTarget(W, H), tXI = makeTarget(W, H);
+  renderer.setClearColor(0x000000, 0);
+  const pass = (scn, tgt, matFn) => {
+    scn.traverse((o) => { if (o.isMesh) o.material = matFn(o); });
+    renderer.setRenderTarget(tgt); renderer.clear(); renderer.render(scn, cam);
+  };
+  const ids = new Map();
+  const idOf = (o) => { const k = o.userData.id; if (!ids.has(k)) ids.set(k, idMat(k, o.userData.isNew)); return ids.get(k); };
+  depthMat.uniforms.near.value = cam.near; depthMat.uniforms.far.value = cam.far;
+  pass(scene, tN, () => normalMat);
+  pass(scene, tI, idOf);
+  pass(scene, tD, () => depthMat);
+  pass(xscene, tX, () => normalMat);
+  pass(xscene, tXI, idOf);
+
+  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), edgeMat);
+  const qs = new THREE.Scene(); qs.add(quad);
+  const oc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  Object.assign(edgeMat.uniforms, {});
+  edgeMat.uniforms.tN.value = tN.texture; edgeMat.uniforms.tI.value = tI.texture; edgeMat.uniforms.tD.value = tD.texture;
+  edgeMat.uniforms.tX.value = tX.texture; edgeMat.uniforms.tXI.value = tXI.texture;
+  edgeMat.uniforms.px.value.set(1 / W, 1 / H);
+  edgeMat.uniforms.r.value = 1.4 * SS;
+  edgeMat.uniforms.depthK.value = (cam.far - cam.near);    // різниця глибин у мм
+  renderer.setRenderTarget(null); renderer.setClearColor(0xffffff, 1); renderer.clear();
+  renderer.render(qs, oc);
+
+  // 2D-шар: пунктирні осі монтажу, рамка з кріпленням
+  const out = document.createElement('canvas');
+  out.width = OUT_W; out.height = OUT_H;
+  const ctx = out.getContext('2d');
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(renderer.domElement, 0, 0, OUT_W, OUT_H);
+  const toPx = (v) => { const p = v.clone().project(cam); return [(p.x + 1) / 2 * OUT_W, (1 - p.y) / 2 * OUT_H]; };
+
+  const offVec = (off) => new THREE.Vector3(...(Array.isArray(off) ? off : off && off.out ? off.out : [0, 0, off || 0]));
+  let axes = step.axesAt || spec.axes || [];
+  if (step.axesFrom && !step.axesAt) {
+    axes = [];
+    for (const name of step.axesFrom) {
+      const insts = {};
+      for (const b of parts[name]) (insts[b.inst] ||= []).push(b);
+      for (const bodies of Object.values(insts)) {
+        let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+        for (const b of bodies) { const p = b64(b.pos, Float32Array); for (let i = 0; i < p.length; i += 3) {
+          x0 = Math.min(x0, p[i]); x1 = Math.max(x1, p[i]); y0 = Math.min(y0, p[i + 1]); y1 = Math.max(y1, p[i + 1]); } }
+        axes.push([(x0 + x1) / 2, (y0 + y1) / 2]);
+      }
+    }
+  }
+  if (step.axes !== false && axes.length) {
+    ctx.strokeStyle = '#111'; ctx.lineWidth = 1.3; ctx.setLineDash([7, 5]);
+    for (const [x, y] of axes) {
+      // від найнижчої до найвищої точки нових деталей на цій осі: від місця встановлення до зміщеного положення
+      let zlo = Infinity, zhi = -Infinity;
+      for (const name of Object.keys(step.new)) {
+        const off = offVec(step.new[name]);
+        if (Math.abs(off.x) + Math.abs(off.y) > 0.01) continue;   // осі лише для вертикальних зміщень
+        for (const b of parts[name]) {
+          const p = b64(b.pos, Float32Array);
+          let a = Infinity, c = -Infinity;
+          for (let i = 0; i < p.length; i += 3) {
+            if (Math.hypot(p[i] - x, p[i + 1] - y) < 4) { a = Math.min(a, p[i + 2]); c = Math.max(c, p[i + 2]); }
+          }
+          if (!isFinite(a)) continue;
+          zlo = Math.min(zlo, a, a + off.z); zhi = Math.max(zhi, c, c + off.z);
+        }
+      }
+      if (!isFinite(zlo)) continue;
+      const [ax, ay] = toPx(new THREE.Vector3(x, y, zlo - 4)), [bx, by] = toPx(new THREE.Vector3(x, y, zhi + 4));
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+  }
+
+  // Рамка «що потрібно»: іконки кріплення в одному масштабі + кількість
+  if (step.box) {
+    const items = [];
+    for (const e of step.box) {
+      const it = typeof e === 'string' ? {g: e} : e;
+      const insts = {};
+      for (const b of parts[it.g]) (insts[b.inst] ||= []).push(b);
+      const first = Object.values(insts)[0];
+      items.push({n: it.n || Object.keys(insts).length, label: it.label ?? (spec.groups[it.g] || {}).label ?? '',
+        img: await icon(first)});
+    }
+    const pad = 18, gap = 16;
+    ctx.font = '22px DejaVu Sans, sans-serif';
+    const lw = Math.max(...items.map((i) => ctx.measureText(i.label).width));
+    const bw = Math.max(...items.map((i) => i.img.width)) + Math.max(90, lw + 14) + pad * 2;
+    const bh = items.reduce((s, i) => s + Math.max(i.img.height, 70), 0) + gap * (items.length - 1) + pad * 2;
+    const bx = 24, by = 24;
+    ctx.fillStyle = '#fff'; ctx.fillRect(bx, by, bw, bh);
+    ctx.strokeStyle = '#111'; ctx.lineWidth = 2; roundRect(ctx, bx, by, bw, bh, 10); ctx.stroke();
+    let y = by + pad;
+    ctx.font = 'bold 34px DejaVu Sans, sans-serif'; ctx.fillStyle = '#111'; ctx.textBaseline = 'middle';
+    for (const it of items) {
+      ctx.drawImage(it.img, bx + pad, y);
+      const tx = bx + pad + it.img.width + 14, ty = y + it.img.height / 2;
+      ctx.font = 'bold 34px DejaVu Sans, sans-serif';
+      ctx.fillText(`${it.n}×`, tx, it.label ? ty - 14 : ty);
+      if (it.label) { ctx.font = '22px DejaVu Sans, sans-serif'; ctx.fillText(it.label, tx, ty + 20); }
+      y += Math.max(it.img.height, 70) + gap;
+    }
+  }
+  renderer.dispose();
+  return out.toDataURL('image/png');
+
+  // Іконка однієї деталі в масштабі 3 px/мм на вихідному зображенні, той самий кут огляду
+  async function icon(bodies) {
+    const s = new THREE.Scene();
+    const b3 = new THREE.Box3();
+    for (const b of bodies) { const m = new THREE.Mesh(bodyGeom(b), normalMat); m.userData = {id: 1, isNew: true}; s.add(m); b3.expandByObject(m); }
+    const c = b3.getCenter(new THREE.Vector3()), rad = b3.getSize(new THREE.Vector3()).length();
+    const k = 3.2;                           // px/мм
+    const iw = Math.ceil(rad * k + 16), ih = Math.ceil(rad * k + 16);
+    const r2 = new THREE.WebGLRenderer({antialias: false, preserveDrawingBuffer: true});
+    r2.setSize(iw * SS, ih * SS); r2.setPixelRatio(1);
+    const cm = new THREE.OrthographicCamera(-iw / k / 2, iw / k / 2, ih / k / 2, -ih / k / 2, 1, rad * 4);
+    cm.up.set(0, 0, 1); cm.position.copy(c).addScaledVector(view, rad * 2); cm.lookAt(c); cm.updateMatrixWorld();
+    const a = makeTarget(iw * SS, ih * SS), bI = makeTarget(iw * SS, ih * SS), d = makeTarget(iw * SS, ih * SS, true);
+    const go = (tgt, mat) => { s.traverse((o) => { if (o.isMesh) o.material = mat; }); r2.setRenderTarget(tgt); r2.setClearColor(0, 0); r2.clear(); r2.render(s, cm); };
+    depthMat.uniforms.near.value = cm.near; depthMat.uniforms.far.value = cm.far;
+    go(a, normalMat); go(bI, idMat(1, true)); go(d, depthMat);
+    const empty = makeTarget(iw * SS, ih * SS, false);
+    r2.setRenderTarget(empty); r2.setClearColor(0, 0); r2.clear();
+    edgeMat.uniforms.tN.value = a.texture; edgeMat.uniforms.tI.value = bI.texture; edgeMat.uniforms.tD.value = d.texture;
+    edgeMat.uniforms.tX.value = empty.texture; edgeMat.uniforms.tXI.value = empty.texture;
+    edgeMat.uniforms.px.value.set(1 / (iw * SS), 1 / (ih * SS));
+    edgeMat.uniforms.depthK.value = cm.far - cm.near;
+    r2.setRenderTarget(null); r2.setClearColor(0xffffff, 1); r2.clear(); r2.render(qs, oc);
+    const cv = document.createElement('canvas'); cv.width = iw; cv.height = ih;
+    const cx2 = cv.getContext('2d'); cx2.imageSmoothingQuality = 'high'; cx2.drawImage(r2.domElement, 0, 0, iw, ih);
+    // обрізати порожні поля
+    const px = cx2.getImageData(0, 0, iw, ih).data;
+    let l = iw, rr = 0, t = ih, bb = 0;
+    for (let yy = 0; yy < ih; yy++) for (let xx = 0; xx < iw; xx++) if (px[(yy * iw + xx) * 4] < 200) { l = Math.min(l, xx); rr = Math.max(rr, xx); t = Math.min(t, yy); bb = Math.max(bb, yy); }
+    const cut = document.createElement('canvas'); cut.width = rr - l + 3; cut.height = bb - t + 3;
+    cut.getContext('2d').drawImage(cv, l - 1, t - 1, cut.width, cut.height, 0, 0, cut.width, cut.height);
+    r2.dispose();
+    return cut;
+  }
+};
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+window.ready = true;
+</script>
+</body>
+</html>

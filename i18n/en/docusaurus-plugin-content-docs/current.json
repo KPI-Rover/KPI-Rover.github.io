@@ -1,0 +1,22 @@
+{
+  "version.label": {
+    "message": "Next",
+    "description": "The label for version current"
+  },
+  "sidebar.tutorialSidebar.category.Огляд системи": {
+    "message": "System Overview",
+    "description": "The label for category Огляд системи in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Контролер шасі": {
+    "message": "Chassis Controller",
+    "description": "The label for category Контролер шасі in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Raspberry Pi Power HAT": {
+    "message": "Raspberry Pi Power HAT",
+    "description": "The label for category Raspberry Pi Power HAT in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Збірка ровера": {
+    "message": "Rover assembly",
+    "description": "The label for category Збірка ровера in sidebar tutorialSidebar"
+  }
+}

@@ -1,7 +1,8 @@
 {
-    "label": "Chassis Controller",
-    "position": 2,
-    "link": {
-      "type": "generated-index"
-    }
+  "label": "Контролер шасі",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "slug": "/category/chassis-controller"
   }
+}

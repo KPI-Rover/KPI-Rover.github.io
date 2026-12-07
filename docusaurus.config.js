@@ -32,7 +32,11 @@ const config = {
   // may want to replace "en" with "zh-Hans".
   i18n: {
     defaultLocale: 'uk-UA',
-    locales: ['uk-UA'],
+    locales: ['uk-UA', 'en'],
+    localeConfigs: {
+      'uk-UA': {label: 'Українська', htmlLang: 'uk-UA'},
+      en: {label: 'English', htmlLang: 'en'},
+    },
   },
 
   presets: [
@@ -43,16 +47,7 @@ const config = {
         docs: {
           sidebarPath: './sidebars.js',
         },
-        blog: {
-          showReadingTime: true,
-          feedOptions: {
-            type: ['rss', 'atom'],
-            xslt: true,
-          },
-          onInlineTags: 'warn',
-          onInlineAuthors: 'warn',
-          onUntruncatedBlogPosts: 'warn',
-        },
+        blog: false,
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -68,7 +63,7 @@ const config = {
       navbar: {
         title: 'KPI Rover',
         logo: {
-          alt: 'My Site Logo',
+          alt: 'KPI Rover',
           src: 'img/logo.png',
         },
         items: [
@@ -76,15 +71,15 @@ const config = {
             type: 'docSidebar',
             sidebarId: 'projectSidebar',
             position: 'left',
-            label: 'Project',
+            label: 'Проєкт',
           },
           {
             type: 'docSidebar',
             sidebarId: 'tutorialSidebar',
             position: 'left',
-            label: 'Platform',
+            label: 'Платформа',
           },
-          {to: '/blog', label: 'Blog', position: 'left'},
+          {type: 'localeDropdown', position: 'right'},
           {
             href: 'https://github.com/KPI-Rover',
             label: 'GitHub',
@@ -96,7 +91,7 @@ const config = {
         style: 'dark',
         links: [
           {
-            title: 'Community',
+            title: 'Спільнота',
             items: [
               {
                 label: 'GitHub',

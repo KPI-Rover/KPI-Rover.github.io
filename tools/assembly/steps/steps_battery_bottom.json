@@ -1,0 +1,40 @@
+{
+  "name": "battery-bottom",
+  "rotate_x180": true,
+  "groups": {
+    "body": {
+      "match": "Battery:1\\+Case - Body"
+    },
+    "ins_top": {
+      "match": "heat_set_insert.*case top",
+      "label": "M3×5.7"
+    },
+    "ins_bot": {
+      "match": "heat_set_insert.*case bottom",
+      "label": "M3×5.7"
+    }
+  },
+  "steps": [
+    {
+      "id": "2-inserts-bottom",
+      "view": [
+        1,
+        -1.25,
+        1.05
+      ],
+      "show": [
+        "body",
+        "ins_top"
+      ],
+      "new": {
+        "ins_bot": 25
+      },
+      "axesFrom": [
+        "ins_bot"
+      ],
+      "box": [
+        "ins_bot"
+      ]
+    }
+  ]
+}

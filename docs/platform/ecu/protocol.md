@@ -1,145 +1,145 @@
-# Shassis Controller Communication Protocol
+# Протокол зв'язку з контролером шасі
 
-## 1. Overview
-This protocol is designed for communication between a ROS2 system running on platforms such as RPI and a chassis controller operating on hardware like BeagleBone Blue or STM32. It uses UART for communication.
+## 1. Огляд {#1-overview}
+Протокол призначено для зв'язку між системою ROS2, що працює на платформах на кшталт RPI, і контролером шасі на апаратній платформі BeagleBone Blue чи STM32. Для зв'язку використовується UART.
 
-## 2. Protocol Architecture
-The protocol consists of two layers:  
-1. **Data Link Layer** – Ensures data integrity.  
-2. **Application Layer** – Defines the core communication commands.  
+## 2. Архітектура протоколу {#2-protocol-architecture}
+Протокол складається з двох рівнів:  
+1. **Канальний рівень** — забезпечує цілісність даних.  
+2. **Прикладний рівень** — визначає основні команди обміну.  
 
-### 2.1. Data Link Layer
-The Data Link Layer ensures message integrity and completeness.
+### 2.1. Канальний рівень {#21-data-link-layer}
+Канальний рівень забезпечує цілісність і повноту повідомлень.
 
-**Frame Format**
-| Offset | Size (bytes) | Field         | Description |
+**Формат кадру**
+| Зміщення | Розмір (байт) | Поле         | Опис |
 |--------|-------------|---------------|-------------|
-| 0      | 1           | `frame_length` | Total packet length including CRC16. |
-| 1      | N           | `payload`      | Application Layer (Layer 2) data. |
-| N+1    | 2           | `crc16`        | CRC16 checksum (Modbus polynomial: 0x8005). |
+| 0      | 1           | `frame_length` | Загальна довжина пакета разом із CRC16. |
+| 1      | N           | `payload`      | Дані прикладного рівня (рівень 2). |
+| N+1    | 2           | `crc16`        | Контрольна сума CRC16 (поліном Modbus: 0x8005). |
 
-### 2.2 Application Layer
-This layer defines the structure of the commands and responses.
+### 2.2 Прикладний рівень {#22-application-layer}
+Цей рівень визначає структуру команд і відповідей.
 
-**Protocol Format**
-| Offset | Size (bytes) | Field         | Description |
+**Формат протоколу**
+| Зміщення | Розмір (байт) | Поле         | Опис |
 |--------|-------------|---------------|-------------|
-| 0      | 1           | `command_id`   | Unique command identifier |
-| 1      | N           | `payload`      | Command-specific data |
+| 0      | 1           | `command_id`   | Унікальний ідентифікатор команди |
+| 1      | N           | `payload`      | Дані, специфічні для команди |
 
-## 3. Command Set
-| Command ID | Command Name       | Description          |
+## 3. Набір команд {#3-command-set}
+| ID команди | Назва команди      | Опис                 |
 |------------|-------------------|----------------------|
-| `0x01`     | [`get_api_version`](#get_api_version-0x01) | Retrieves the API version of the system |
-| `0x02`     | [`set_motor_speed`](#set_motor_speed-0x02) | Sets the speed of a motor |
-| `0x03`     | [`set_all_motors_speed`](#set_all_motors_speed-0x03) | Sets the speed for all four motors in a single command |
-| `0x04`     | [`get_encoder`](#get_encoder-0x04) | Retrieves the encoder value for a specific motor |
-| `0x05`     | [`get_all_encoders`](#get_all_encoders-0x05) | Retrieves the encoder values for all motors |
-| `0x06`     | [`get_imu`](#get_imu-0x06) | Retrieves IMU data (accelerometer, gyroscope, quaternion, magnetometer) |
+| `0x01`     | [`get_api_version`](#get_api_version-0x01) | Отримує версію API системи |
+| `0x02`     | [`set_motor_speed`](#set_motor_speed-0x02) | Задає швидкість мотора |
+| `0x03`     | [`set_all_motors_speed`](#set_all_motors_speed-0x03) | Задає швидкість усіх чотирьох моторів однією командою |
+| `0x04`     | [`get_encoder`](#get_encoder-0x04) | Отримує значення енкодера заданого мотора |
+| `0x05`     | [`get_all_encoders`](#get_all_encoders-0x05) | Отримує значення енкодерів усіх моторів |
+| `0x06`     | [`get_imu`](#get_imu-0x06) | Отримує дані IMU (акселерометр, гіроскоп, кватерніон, магнітометр) |
 
 ### get_api_version (0x01)
-Retrieves the firmware/API version.
+Отримує версію прошивки/API.
 
-**Request**
-| Offset | Size (bytes) | Field Description | Values |
+**Запит**
+| Зміщення | Розмір (байт) | Поле | Значення |
 |--------|-------------|------------------|--------|
 | 0      | 1           | command_id       | 0x01   |
-| 1      | 1           | ROS2 Driver Version | 1-255 |
+| 1      | 1           | Версія драйвера ROS2 | 1-255 |
 
-**Response**
-| Offset | Size (bytes) | Field Description | Values |
+**Відповідь**
+| Зміщення | Розмір (байт) | Поле | Значення |
 |--------|-------------|------------------|--------|
 | 0      | 1           | command_id       | 0x01   |
-| 1      | 1           | API Version      | 1-255  |
+| 1      | 1           | Версія API      | 1-255  |
 
 ### set_motor_speed (0x02)
-Sets the speed of a specific motor.
+Задає швидкість заданого мотора.
 
-**Request**
-| Offset | Size (bytes) | Field Description | Values |
+**Запит**
+| Зміщення | Розмір (байт) | Поле | Значення |
 |--------|-------------|------------------|--------|
 | 0      | 1           | command_id       | 0x02   |
-| 1      | 1           | motor_id         | Motor ID (0-3) |
-| 2      | 4           | speed            | Speed in RPM multiplied by 100 (signed value, negative value means reverse direction) |
+| 1      | 1           | motor_id         | ID мотора (0–3) |
+| 2      | 4           | speed            | Швидкість в об/хв, помножена на 100 (зі знаком, від'ємне значення — зворотний напрямок) |
 
-**Response**
-| Offset | Size (bytes) | Field Description | Values |
+**Відповідь**
+| Зміщення | Розмір (байт) | Поле | Значення |
 |--------|-------------|------------------|--------|
 | 0      | 1           | command_id       | 0x02   |
-| 1      | 1           | status           | 0 = OK, 1 = Error |
+| 1      | 1           | status           | 0 = OK, 1 = помилка |
 
 ### set_all_motors_speed (0x03)
-Sets the speed for all four motors in a single command.
+Задає швидкість усіх чотирьох моторів однією командою.
 
-**Request**
-| Offset | Size (bytes) | Field Description | Values |
+**Запит**
+| Зміщення | Розмір (байт) | Поле | Значення |
 |--------|-------------|------------------|--------|
 | 0      | 1           | command_id       | 0x03   |
-| 1      | 4           | speed_motor_1    | Speed in RPM multiplied by 100 (signed value, negative value means reverse direction) |
-| 5      | 4           | speed_motor_2    | Speed in RPM multiplied by 100 (signed value, negative value means reverse direction) |
-| 9      | 4           | speed_motor_3    | Speed in RPM multiplied by 100 (signed value, negative value means reverse direction) |
-| 13     | 4           | speed_motor_4    | Speed in RPM multiplied by 100 (signed value, negative value means reverse direction) |
+| 1      | 4           | speed_motor_1    | Швидкість в об/хв, помножена на 100 (зі знаком, від'ємне значення — зворотний напрямок) |
+| 5      | 4           | speed_motor_2    | Швидкість в об/хв, помножена на 100 (зі знаком, від'ємне значення — зворотний напрямок) |
+| 9      | 4           | speed_motor_3    | Швидкість в об/хв, помножена на 100 (зі знаком, від'ємне значення — зворотний напрямок) |
+| 13     | 4           | speed_motor_4    | Швидкість в об/хв, помножена на 100 (зі знаком, від'ємне значення — зворотний напрямок) |
 
-**Response**
-| Offset | Size (bytes) | Field Description | Values |
+**Відповідь**
+| Зміщення | Розмір (байт) | Поле | Значення |
 |--------|-------------|------------------|--------|
 | 0      | 1           | command_id       | 0x03   |
-| 1      | 1           | status           | 0 = OK, 1 = Error |
+| 1      | 1           | status           | 0 = OK, 1 = помилка |
 
 ### get_encoder (0x04)
-Retrieves the encoder value for a specific motor.
+Отримує значення енкодера заданого мотора.
 
-**Request**
-| Offset | Size (bytes) | Field Description | Values |
+**Запит**
+| Зміщення | Розмір (байт) | Поле | Значення |
 |--------|-------------|------------------|--------|
 | 0      | 1           | command_id       | 0x04   |
-| 1      | 1           | motor_id         | Motor ID (0-3) |
+| 1      | 1           | motor_id         | ID мотора (0–3) |
 
-**Response**
-| Offset | Size (bytes) | Field Description | Values |
+**Відповідь**
+| Зміщення | Розмір (байт) | Поле | Значення |
 |--------|-------------|------------------|--------|
 | 0      | 1           | command_id       | 0x04   |
-| 1      | 4           | encoder_value    | Encoder value (signed value, negative value means reverse direction) |
+| 1      | 4           | encoder_value    | Значення енкодера (зі знаком, від'ємне значення — зворотний напрямок) |
 
 ### get_all_encoders (0x05)
-Retrieves the encoder values for all motors.
+Отримує значення енкодерів усіх моторів.
 
-**Request**
-| Offset | Size (bytes) | Field Description | Values |
+**Запит**
+| Зміщення | Розмір (байт) | Поле | Значення |
 |--------|-------------|------------------|--------|
 | 0      | 1           | command_id       | 0x05   |
 
-**Response**
-| Offset | Size (bytes) | Field Description | Values |
+**Відповідь**
+| Зміщення | Розмір (байт) | Поле | Значення |
 |--------|-------------|------------------|--------|
 | 0      | 1           | command_id       | 0x05   |
-| 1      | 4           | encoder_value_motor_1 | Encoder value (signed value, negative value means reverse direction) |
-| 5      | 4           | encoder_value_motor_2 | Encoder value (signed value, negative value means reverse direction) |
-| 9      | 4           | encoder_value_motor_3 | Encoder value (signed value, negative value means reverse direction) |
-| 13     | 4           | encoder_value_motor_4 | Encoder value (signed value, negative value means reverse direction) |
+| 1      | 4           | encoder_value_motor_1 | Значення енкодера (зі знаком, від'ємне значення — зворотний напрямок) |
+| 5      | 4           | encoder_value_motor_2 | Значення енкодера (зі знаком, від'ємне значення — зворотний напрямок) |
+| 9      | 4           | encoder_value_motor_3 | Значення енкодера (зі знаком, від'ємне значення — зворотний напрямок) |
+| 13     | 4           | encoder_value_motor_4 | Значення енкодера (зі знаком, від'ємне значення — зворотний напрямок) |
 
 ### get_imu (0x06)
 
-**Request**
-| Offset | Size (bytes) | Field Description | Values |
+**Запит**
+| Зміщення | Розмір (байт) | Поле | Значення |
 |--------|--------------|-------------------|--------|
 | 0      | 1            | command_id        | 0x06   |
 
-**Response**
-| Offset | Size (bytes) | Field Description | Values/Format |
+**Відповідь**
+| Зміщення | Розмір (байт) | Поле | Значення/формат |
 |--------|-------------|--------------------|---------------|
 | 0      | 1           | command_id         | 0x06 |
-| 1      | 4           | accel_x            | Accelerometer X-axis (float, little-endian) |
-| 5      | 4           | accel_y            | Accelerometer Y-axis (float, little-endian) |
-| 9      | 4           | accel_z            | Accelerometer Z-axis (float, little-endian) |
-| 13     | 4           | gyro_x             | Gyroscope X-axis (float, little-endian) |
-| 17     | 4           | gyro_y             | Gyroscope Y-axis (float, little-endian) |
-| 21     | 4           | gyro_z             | Gyroscope Z-axis (float, little-endian) |
-| 25     | 4           | mag_x              | Magnetometer X-axis (float, little-endian) |
-| 29     | 4           | mag_y              | Magnetometer Y-axis (float, little-endian) |
-| 33     | 4           | mag_z              | Magnetometer Z-axis (float, little-endian) |
-| 37     | 4           | quat_w             | Quaternion W component (float, little-endian) |
-| 41     | 4           | quat_x             | Quaternion X component (float, little-endian) |
-| 45     | 4           | quat_y             | Quaternion Y component (float, little-endian) |
-| 49     | 4           | quat_z             | Quaternion Z component (float, little-endian) |
+| 1      | 4           | accel_x            | Акселерометр, вісь X (float, little-endian) |
+| 5      | 4           | accel_y            | Акселерометр, вісь Y (float, little-endian) |
+| 9      | 4           | accel_z            | Акселерометр, вісь Z (float, little-endian) |
+| 13     | 4           | gyro_x             | Гіроскоп, вісь X (float, little-endian) |
+| 17     | 4           | gyro_y             | Гіроскоп, вісь Y (float, little-endian) |
+| 21     | 4           | gyro_z             | Гіроскоп, вісь Z (float, little-endian) |
+| 25     | 4           | mag_x              | Магнітометр, вісь X (float, little-endian) |
+| 29     | 4           | mag_y              | Магнітометр, вісь Y (float, little-endian) |
+| 33     | 4           | mag_z              | Магнітометр, вісь Z (float, little-endian) |
+| 37     | 4           | quat_w             | Компонента W кватерніона (float, little-endian) |
+| 41     | 4           | quat_x             | Компонента X кватерніона (float, little-endian) |
+| 45     | 4           | quat_y             | Компонента Y кватерніона (float, little-endian) |
+| 49     | 4           | quat_z             | Компонента Z кватерніона (float, little-endian) |
 

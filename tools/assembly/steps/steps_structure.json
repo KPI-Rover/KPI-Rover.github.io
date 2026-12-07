@@ -1,0 +1,500 @@
+{
+  "name": "structure",
+  "groups": {
+    "plate1": {
+      "match": "Level-1:1\\+Plywood-A5"
+    },
+    "brackets": {
+      "match": "Level-1:1\\+Motor:\\d+\\+.*Bracket"
+    },
+    "mot": {
+      "match": "Level-1:1\\+Motor:\\d+\\+JGB"
+    },
+    "m35": {
+      "match": "motor to bracket",
+      "label": "M3×5"
+    },
+    "hubs": {
+      "match": "Level-1:1\\+Motor:\\d+\\+Hub"
+    },
+    "set": {
+      "match": "setscrew_DIN916",
+      "label": "M4×4"
+    },
+    "wheels": {
+      "match": "Level-1:1\\+Motor:\\d+\\+Wheel"
+    },
+    "m4": {
+      "match": "wheel to hub",
+      "label": "M4×10"
+    },
+    "cs_col": {
+      "match": "Level-1.*ISO 10642",
+      "zmin": 3,
+      "label": "M3×12"
+    },
+    "cs_bat": {
+      "match": "Level-1.*ISO 10642",
+      "near": [
+        [
+          -35,
+          -55
+        ],
+        [
+          -35,
+          55
+        ],
+        [
+          35,
+          -55
+        ],
+        [
+          35,
+          55
+        ]
+      ],
+      "label": "M3×12"
+    },
+    "cs_mot": {
+      "match": "Level-1.*ISO 10642",
+      "label": "M3×12"
+    },
+    "nuts": {
+      "match": "Level-1.*ISO 4032",
+      "label": "M3"
+    },
+    "battery": {
+      "match": "Level-1:1\\+Battery|heat_set_insert|Level-1.*ISO 7045 - M3 x 12"
+    },
+    "so_l1": {
+      "match": "hexagonal_spacer_MF_M3_H10",
+      "label": "M3×10"
+    },
+    "scr6": {
+      "match": "Level-1.*ISO 7045 - M3 x 6",
+      "label": "M3×6"
+    },
+    "l298": {
+      "match": "Level-1:1\\+L298N"
+    },
+    "ctrl": {
+      "match": "Level-1:1\\+Chassis controller"
+    },
+    "spl": {
+      "match": "SPL-82 power splitter"
+    },
+    "toggle": {
+      "match": "Toggle switch"
+    },
+    "col50": {
+      "match": "Columns L1-L2",
+      "label": "M3×50"
+    },
+    "l2": {
+      "match": "^Level-2"
+    },
+    "col80": {
+      "match": "Columns L2-L3",
+      "label": "M3×80"
+    },
+    "plate3": {
+      "match": "Level-3:1\\+Plywood-3"
+    },
+    "lidar": {
+      "match": "rpilidar"
+    },
+    "scr_lidar": {
+      "match": "Level-3.*M2\\.5 x 6",
+      "label": "M2.5×6"
+    },
+    "scr_l3": {
+      "match": "Level-3.*M3 x 12",
+      "label": "M3×12"
+    }
+  },
+  "steps": [
+    {
+      "id": "2-brackets",
+      "view": [
+        1,
+        -1.25,
+        -0.8
+      ],
+      "show": [
+        "plate1"
+      ],
+      "xray": [
+        "plate1"
+      ],
+      "new": {
+        "brackets": -30,
+        "nuts": -50,
+        "cs_mot": 25
+      },
+      "axesFrom": [
+        "cs_mot"
+      ],
+      "box": [
+        "cs_mot",
+        "nuts"
+      ]
+    },
+    {
+      "id": "3-motors",
+      "view": [
+        1,
+        -1.25,
+        -0.8
+      ],
+      "show": [
+        "plate1",
+        "brackets",
+        "nuts",
+        "cs_mot"
+      ],
+      "new": {
+        "mot": {
+          "out": [
+            0,
+            -17,
+            0
+          ]
+        },
+        "m35": {
+          "out": [
+            0,
+            22,
+            0
+          ]
+        }
+      },
+      "axes": false,
+      "box": [
+        "m35"
+      ],
+      "frame": [
+        "plate1",
+        "brackets",
+        "mot"
+      ]
+    },
+    {
+      "id": "4-wheels",
+      "show": [
+        "plate1",
+        "brackets",
+        "nuts",
+        "cs_mot",
+        "mot",
+        "m35"
+      ],
+      "new": {
+        "hubs": {
+          "out": [
+            0,
+            25,
+            0
+          ]
+        },
+        "set": {
+          "out": [
+            0,
+            25,
+            0
+          ]
+        },
+        "wheels": {
+          "out": [
+            0,
+            55,
+            0
+          ]
+        },
+        "m4": {
+          "out": [
+            0,
+            80,
+            0
+          ]
+        }
+      },
+      "axes": false,
+      "box": [
+        "m4",
+        "set"
+      ]
+    },
+    {
+      "id": "5-battery",
+      "view": [
+        1,
+        -1.25,
+        -0.8
+      ],
+      "show": [
+        "plate1",
+        "brackets",
+        "mot",
+        "m35",
+        "hubs",
+        "set",
+        "wheels",
+        "m4",
+        "nuts",
+        "cs_mot"
+      ],
+      "xray": [
+        "plate1"
+      ],
+      "new": {
+        "battery": -35,
+        "cs_bat": 25
+      },
+      "axesFrom": [
+        "cs_bat"
+      ],
+      "box": [
+        "cs_bat"
+      ],
+      "frame": [
+        "battery",
+        "cs_bat",
+        "plate1"
+      ]
+    },
+    {
+      "id": "6-electronics",
+      "show": [
+        "plate1",
+        "brackets",
+        "mot",
+        "m35",
+        "hubs",
+        "set",
+        "wheels",
+        "m4",
+        "nuts",
+        "cs_mot",
+        "battery",
+        "cs_bat"
+      ],
+      "new": {
+        "so_l1": 30,
+        "l298": 30,
+        "ctrl": 30,
+        "scr6": 45
+      },
+      "axesFrom": [
+        "so_l1"
+      ],
+      "box": [
+        "so_l1",
+        "scr6"
+      ],
+      "frame": [
+        "plate1",
+        "so_l1",
+        "l298",
+        "ctrl",
+        "scr6"
+      ]
+    },
+    {
+      "id": "7-power",
+      "show": [
+        "plate1",
+        "brackets",
+        "mot",
+        "m35",
+        "hubs",
+        "set",
+        "wheels",
+        "m4",
+        "nuts",
+        "cs_mot",
+        "battery",
+        "cs_bat",
+        "so_l1",
+        "l298",
+        "ctrl",
+        "scr6"
+      ],
+      "new": {
+        "spl": 25,
+        "toggle": -40
+      },
+      "frame": [
+        "plate1",
+        "spl",
+        "toggle"
+      ],
+      "axesAt": [
+        [
+          -90,
+          0
+        ]
+      ],
+      "xray": [
+        "plate1"
+      ],
+      "view": [
+        -1,
+        1.25,
+        1.05
+      ]
+    },
+    {
+      "id": "8-columns",
+      "show": [
+        "plate1",
+        "brackets",
+        "mot",
+        "m35",
+        "hubs",
+        "set",
+        "wheels",
+        "m4",
+        "nuts",
+        "cs_mot",
+        "battery",
+        "cs_bat",
+        "so_l1",
+        "l298",
+        "ctrl",
+        "scr6",
+        "spl",
+        "toggle"
+      ],
+      "xray": [
+        "plate1"
+      ],
+      "new": {
+        "col50": 30,
+        "cs_col": -30
+      },
+      "axesFrom": [
+        "col50"
+      ],
+      "box": [
+        "col50",
+        "cs_col"
+      ],
+      "frame": [
+        "plate1",
+        "col50",
+        "cs_col"
+      ]
+    },
+    {
+      "id": "9-l2",
+      "show": [
+        "plate1",
+        "brackets",
+        "mot",
+        "m35",
+        "hubs",
+        "set",
+        "wheels",
+        "m4",
+        "nuts",
+        "cs_mot",
+        "battery",
+        "cs_bat",
+        "so_l1",
+        "l298",
+        "ctrl",
+        "scr6",
+        "spl",
+        "toggle",
+        "col50",
+        "cs_col"
+      ],
+      "new": {
+        "l2": 40,
+        "col80": 80
+      },
+      "axesFrom": [
+        "col80"
+      ],
+      "box": [
+        "col80"
+      ],
+      "frame": [
+        "plate1",
+        "col50",
+        "l2",
+        "col80"
+      ]
+    },
+    {
+      "id": "10-lidar",
+      "show": [
+        "plate3"
+      ],
+      "xray": [
+        "plate3"
+      ],
+      "new": {
+        "lidar": 25,
+        "scr_lidar": -25
+      },
+      "axesFrom": [
+        "scr_lidar"
+      ],
+      "box": [
+        "scr_lidar"
+      ],
+      "frame": [
+        "lidar",
+        "scr_lidar"
+      ],
+      "pad": 40
+    },
+    {
+      "id": "11-l3",
+      "show": [
+        "plate1",
+        "brackets",
+        "mot",
+        "m35",
+        "hubs",
+        "set",
+        "wheels",
+        "m4",
+        "nuts",
+        "cs_mot",
+        "battery",
+        "cs_bat",
+        "so_l1",
+        "l298",
+        "ctrl",
+        "scr6",
+        "spl",
+        "toggle",
+        "col50",
+        "cs_col",
+        "l2",
+        "col80"
+      ],
+      "new": {
+        "plate3": 40,
+        "lidar": 40,
+        "scr_lidar": 40,
+        "scr_l3": 70
+      },
+      "axesFrom": [
+        "scr_l3"
+      ],
+      "box": [
+        "scr_l3"
+      ],
+      "frame": [
+        "l2",
+        "col80",
+        "plate3",
+        "lidar",
+        "scr_l3"
+      ]
+    }
+  ]
+}

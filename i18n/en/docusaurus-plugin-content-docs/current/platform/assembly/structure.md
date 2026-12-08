@@ -78,7 +78,7 @@ The boards on L1 stand on M3×10 plastic standoffs. The standoffs are not screwe
 threaded stud (8 mm) is pushed into a Ø3 hole in the plywood and glued with superglue. The stud
 sticks out 2 mm under the plate.
 
-1. Screw the standoffs to the board with M3×6 screws: four for each L298N and four for the
+1. Screw the standoffs to the board with nylon M3×5 screws: four for each L298N and four for the
    chassis controller.
 2. Put a drop of superglue into the standoff holes, insert the board with its standoffs and press
    for a few seconds. This way the standoffs exactly match the board holes.
@@ -113,7 +113,8 @@ M3×12 countersunk screws (corner holes), heads flush with the bottom face of th
 1. First build the Raspberry Pi stack on plate L2 following [Raspberry Pi stack assembly](./raspberry-pi.md).
    The stack screws go in from below the plate, so this cannot be done after L2 is installed.
 2. Put plate L2 on the L1–L2 columns: the M3×50 standoff threads pass through the corner holes of
-   L2. Screw M3×80 female-female standoffs on top; they also clamp the plate.
+   L2. Screw plastic M3×50 female-female standoffs on top; they also clamp the plate. Screw plastic
+   M3×30 male-female standoffs into them. Tighten the nylon standoffs by hand.
 3. Route the power wires from L1 through the Ø10 holes in plate L2.
 
 ## 10. L3: LiDAR
@@ -125,4 +126,4 @@ M3×12 countersunk screws (corner holes), heads flush with the bottom face of th
 
 ![Step 10b](/img/assembly/structure/11-l3.png)
 
-3. Put L3 on the M3×80 standoffs and fix it from the top with four M3×12 screws.
+3. Put L3 on the M3×30 standoffs and fix it from the top with four M3×12 screws.

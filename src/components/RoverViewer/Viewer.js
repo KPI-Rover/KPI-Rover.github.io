@@ -19,7 +19,7 @@ const NAMES = [
   [/^RASPBERRY/, 'Raspberry Pi 5 з кулером', 'Raspberry Pi 5 with cooler'],
   [/^Pi HATs/, 'M.2 HAT+ і Power HAT', 'M.2 HAT+ and Power HAT'],
   [/^Columns L1-L2/, 'Колони L1–L2 (M3×50)', 'Columns L1–L2 (M3×50)'],
-  [/^Columns L2-L3/, 'Колони L2–L3 (M3×80)', 'Columns L2–L3 (M3×80)'],
+  [/^Columns L2-L3/, 'Колони L2–L3 (M3×50 + M3×30)', 'Columns L2–L3 (M3×50 + M3×30)'],
   [/^rpilidar/, 'LiDAR RPLIDAR C1', 'RPLIDAR C1 LiDAR'],
 ];
 // three.js санітизує імена вузлів (пробіли -> _), повертаємо пробіли

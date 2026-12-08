@@ -35,6 +35,7 @@ title: Перелік деталей (BOM)
 | Raspberry Pi M.2 HAT+ | 1 |  | — |
 | NVMe SSD M.2 2230/2242 | 1 | Або карта microSD | — |
 | [Raspberry Pi Power HAT](../rpi_power_hat/overview.md) | 1 | Плата проєкту | — |
+| Роз'єм GPIO 2×20 із довгими штирями (stacking header, extra tall) | 2 | Raspberry Pi → M.2 HAT+ → Power HAT. Штирі нижнього підрізаються, [див. збірку](./raspberry-pi.md#4-gpio) | [AliExpress](https://www.aliexpress.com/item/1005008061199326.html) |
 | LiDAR RPLIDAR C1 | 1 | Кабель USB у комплекті | [AliExpress](https://www.aliexpress.com/item/1005006641728089.html) |
 
 ## Живлення {#power}
@@ -55,9 +56,9 @@ title: Перелік деталей (BOM)
 | Деталь | К-сть | Примітка | Де купити |
 |---|---:|---|---|
 | Гвинт потайний M3×12, ISO 10642 | 24 | Плита L1: кронштейни моторів (16), корпус АКБ (4), колони знизу (4) | [AliExpress](https://www.aliexpress.com/w/wholesale-m3x12-countersunk-hex-socket-screw.html) |
-| Гвинт M3×12, ISO 7045 | 8 | Кришка АКБ (4), колони зверху L3 (4) | [AliExpress](https://www.aliexpress.com/w/wholesale-m3x12-phillips-pan-head-screw.html) |
-| Гвинт M3×6, ISO 7045 | 12 | Плати L298N (8) і контролера (4) до стійок | [AliExpress](https://www.aliexpress.com/w/wholesale-m3x6-phillips-pan-head-screw.html) |
-| Гвинт M2.5×6, ISO 7045 | 12 | Модуль Raspberry Pi (8), LiDAR (4) | [AliExpress](https://www.aliexpress.com/w/wholesale-m2.5x6-phillips-pan-head-screw.html) |
+| Гвинт M3×12, ISO 7045 | 8 | Кришка АКБ (4), колони зверху L3 (4) | [AliExpress](https://www.aliexpress.com/item/1005002364568213.html) |
+| Гвинт M3×5, нейлон, GB818 | 12 | Плати L298N (8) і контролера (4) до пластикових стійок. Можна сталеві M3×6, ISO 7045, але не перетягуйте | [AliExpress](https://www.aliexpress.com/item/1005004054222602.html) |
+| Гвинт M2.5×6, нейлон, GB818 | 12 | Модуль Raspberry Pi (8), LiDAR (4) | [AliExpress](https://www.aliexpress.com/item/1005004054222602.html) |
 | Гайка M3, ISO 4032 | 16 | Кронштейни моторів | [AliExpress](https://www.aliexpress.com/w/wholesale-m3-hex-nut.html) |
 | Саморіз Ø2×10 мм | 2 | SPL-82 до L1 (отвори Ø1). Не довше 10 мм, інакше вийде знизу плити | [AliExpress](https://www.aliexpress.com/w/wholesale-self-tapping-screw-m2x10.html) |
 
@@ -65,13 +66,17 @@ title: Перелік деталей (BOM)
 
 | Деталь | К-сть | Примітка | Де купити |
 |---|---:|---|---|
-| Пластикова стійка тато-мама M3×10, шестигранник 5.5, хвостовик 8 мм | 12 | L298N (8), контролер (4); вклеюються в L1 | [AliExpress](https://www.aliexpress.com/w/wholesale-m3-nylon-standoff-male-female.html) |
-| Стійка тато-мама M3×50, шестигранник 5.5 | 4 | Колони L1–L2 | [AliExpress](https://www.aliexpress.com/w/wholesale-m3x50-standoff-male-female.html) |
-| Стійка мама-мама M3×80, шестигранник 5.5 | 4 | Колони L2–L3 | [AliExpress](https://www.aliexpress.com/w/wholesale-m3x80-standoff-female-female.html) |
-| Стійка мама-мама M2.5×10, шестигранник 5 | 4 | Raspberry Pi до L2 | [AliExpress](https://www.aliexpress.com/w/wholesale-m2.5x10-standoff-female-female.html) |
-| Стійка тато-мама M2.5×24, шестигранник 5 | 4 | Raspberry Pi → M.2 HAT+ | [AliExpress](https://www.aliexpress.com/w/wholesale-m2.5x24-standoff-male-female.html) |
-| Стійка тато-мама M2.5×12, шестигранник 5 | 4 | M.2 HAT+ → Power HAT | [AliExpress](https://www.aliexpress.com/w/wholesale-m2.5x12-standoff-male-female.html) |
-| Термовставка M3, L 5.7 мм, Ø 4.6 мм (латунь) | 8 | Корпус АКБ: 4 зверху, 4 знизу | [AliExpress](https://www.aliexpress.com/item/1005004317573745.html) |
+| Пластикова стійка тато-мама M3×10, шестигранник 5.5, хвостовик 6–8 мм | 12 | L298N (8), контролер (4); вклеюються в L1 | [AliExpress](https://www.aliexpress.com/item/1005003338216829.html) |
+| Латунна стійка тато-мама M3×50, шестигранник 5.5 | 4 | Колони L1–L2 | [AliExpress](https://www.aliexpress.com/item/1005008285877374.html) |
+| Пластикова стійка мама-мама M3×50, шестигранник 5.5 | 4 | Колони L2–L3, нижня частина | [AliExpress](https://www.aliexpress.com/item/1005007503377074.html) |
+| Пластикова стійка тато-мама M3×30, шестигранник 5.5 | 4 | Колони L2–L3, верхня частина | [AliExpress](https://www.aliexpress.com/item/1005003338216829.html) |
+| Пластикова стійка мама-мама M2.5×10, шестигранник 5 | 4 | Raspberry Pi до L2 | [AliExpress](https://www.aliexpress.com/item/1005007503377074.html) |
+| Пластикова стійка тато-мама M2.5×24, шестигранник 5 | 4 | Raspberry Pi → M.2 HAT+. Підійде й M2.5×25 | [AliExpress](https://www.aliexpress.com/item/1005003338216829.html) |
+| Пластикова стійка тато-мама M2.5×12, шестигранник 5 | 4 | M.2 HAT+ → Power HAT | [AliExpress](https://www.aliexpress.com/item/1005003338216829.html) |
+| Термовставка M3, L 5.7 мм, Ø 4.6 мм (латунь) | 8 | Корпус АКБ: 4 зверху, 4 знизу | [AliExpress](https://www.aliexpress.com/item/1005007763755345.html) |
+
+Пластикові стійки й гвинти — чорний нейлон. Затягуйте їх від руки: нейлонова різьба M2.5 зривається
+від надмірного зусилля.
 
 ## Проводи та витратні матеріали {#wiring-and-consumables}
 
@@ -90,7 +95,7 @@ title: Перелік деталей (BOM)
 
 У плиту L1 вкручуються потайні гвинти з внутрішнім шестигранником (ISO 10642). Їхня головка
 при затягуванні сама продавлює зенковку у фанері й стає врівень із плитою, тож зенкувати отвори
-не потрібно. Решта гвинтів — з напівкруглою головкою під хрестову викрутку (ISO 7045, шліц H).
+не потрібно. Решта гвинтів — з напівкруглою головкою під хрестову викрутку (ISO 7045 або нейлонові GB818).
 Гвинти мотор-модулів (M3×5, M4×10, M4×4) ідуть у комплекті з моторами. Гвинти M3×5 не можна
 замінювати довшими: різьба в торці мотора лише 3.6 мм.
 
@@ -98,6 +103,7 @@ title: Перелік деталей (BOM)
 
 - Шило або кернер, дриль, свердла Ø1, Ø2.5, Ø3, Ø6.5, Ø10, Ø12;
 - лобзик або надфіль для пазів;
+- бокорізи (підрізати штирі роз'єму GPIO);
 - паяльник з насадкою для термовставок;
 - хрестова викрутка, шестигранний ключ 2 мм (ISO 10642 M3), ключі на 5 і 5.5 мм (шестигранники стійок), шестигранний ключ для M4;
 - мультиметр.

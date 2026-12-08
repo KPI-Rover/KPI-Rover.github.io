@@ -37,6 +37,10 @@
     },
     "powerhat": {
       "match": "rpi_power_hat"
+    },
+    "gpio": {
+      "match": "GPIO stacking header",
+      "label": "GPIO 2×20"
     }
   },
   "axes": [
@@ -114,7 +118,7 @@
       ]
     },
     {
-      "id": "4-hat-plus",
+      "id": "4-gpio",
       "show": [
         "plate",
         "so10",
@@ -122,6 +126,33 @@
         "rpi",
         "cooler",
         "so24"
+      ],
+      "new": {
+        "gpio": 30
+      },
+      "box": [
+        "gpio"
+      ],
+      "frame": [
+        "so10",
+        "screws_bottom",
+        "rpi",
+        "cooler",
+        "so24",
+        "gpio"
+      ],
+      "axes": false
+    },
+    {
+      "id": "5-hat-plus",
+      "show": [
+        "plate",
+        "so10",
+        "screws_bottom",
+        "rpi",
+        "cooler",
+        "so24",
+        "gpio"
       ],
       "new": {
         "hatplus": 30
@@ -132,11 +163,12 @@
         "rpi",
         "cooler",
         "so24",
+        "gpio",
         "hatplus"
       ]
     },
     {
-      "id": "5-power-hat",
+      "id": "6-power-hat",
       "show": [
         "plate",
         "so10",
@@ -144,6 +176,7 @@
         "rpi",
         "cooler",
         "so24",
+        "gpio",
         "hatplus"
       ],
       "new": {
@@ -159,13 +192,14 @@
         "rpi",
         "cooler",
         "so24",
+        "gpio",
         "hatplus",
         "so12",
         "powerhat"
       ]
     },
     {
-      "id": "6-screws",
+      "id": "7-screws",
       "show": [
         "plate",
         "so10",
@@ -173,6 +207,7 @@
         "rpi",
         "cooler",
         "so24",
+        "gpio",
         "hatplus",
         "so12",
         "powerhat"
@@ -189,6 +224,7 @@
         "rpi",
         "cooler",
         "so24",
+        "gpio",
         "hatplus",
         "so12",
         "powerhat",

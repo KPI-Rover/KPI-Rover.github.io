@@ -35,6 +35,7 @@ are added separately.
 | Raspberry Pi M.2 HAT+ | 1 |  | — |
 | NVMe SSD M.2 2230/2242 | 1 | Or a microSD card | — |
 | [Raspberry Pi Power HAT](../rpi_power_hat/overview.md) | 1 | Project board | — |
+| GPIO 2×20 stacking header, extra tall (long pins) | 2 | Raspberry Pi → M.2 HAT+ → Power HAT. The pins of the lower one are trimmed, [see assembly](./raspberry-pi.md#4-gpio) | [AliExpress](https://www.aliexpress.com/item/1005008061199326.html) |
 | RPLIDAR C1 LiDAR | 1 | USB cable included | [AliExpress](https://www.aliexpress.com/item/1005006641728089.html) |
 
 ## Power
@@ -55,9 +56,9 @@ are added separately.
 | Part | Qty | Note | Where to buy |
 |---|---:|---|---|
 | Countersunk screw M3×12, ISO 10642 | 24 | Plate L1: motor brackets (16), battery case (4), columns from below (4) | [AliExpress](https://www.aliexpress.com/w/wholesale-m3x12-countersunk-hex-socket-screw.html) |
-| Pan head screw M3×12, ISO 7045 | 8 | Battery cover (4), columns on top of L3 (4) | [AliExpress](https://www.aliexpress.com/w/wholesale-m3x12-phillips-pan-head-screw.html) |
-| Pan head screw M3×6, ISO 7045 | 12 | L298N boards (8) and controller (4) to standoffs | [AliExpress](https://www.aliexpress.com/w/wholesale-m3x6-phillips-pan-head-screw.html) |
-| Pan head screw M2.5×6, ISO 7045 | 12 | Raspberry Pi stack (8), LiDAR (4) | [AliExpress](https://www.aliexpress.com/w/wholesale-m2.5x6-phillips-pan-head-screw.html) |
+| Pan head screw M3×12, ISO 7045 | 8 | Battery cover (4), columns on top of L3 (4) | [AliExpress](https://www.aliexpress.com/item/1005002364568213.html) |
+| Pan head screw M3×5, nylon, GB818 | 12 | L298N boards (8) and controller (4) to the plastic standoffs. Steel M3×6 ISO 7045 also works, do not overtighten | [AliExpress](https://www.aliexpress.com/item/1005004054222602.html) |
+| Pan head screw M2.5×6, nylon, GB818 | 12 | Raspberry Pi stack (8), LiDAR (4) | [AliExpress](https://www.aliexpress.com/item/1005004054222602.html) |
 | Hex nut M3, ISO 4032 | 16 | Motor brackets | [AliExpress](https://www.aliexpress.com/w/wholesale-m3-hex-nut.html) |
 | Self-tapping screw Ø2×10 mm | 2 | SPL-82 to L1 (Ø1 holes). No longer than 10 mm or it comes out under the plate | [AliExpress](https://www.aliexpress.com/w/wholesale-self-tapping-screw-m2x10.html) |
 
@@ -65,13 +66,17 @@ are added separately.
 
 | Part | Qty | Note | Where to buy |
 |---|---:|---|---|
-| Plastic standoff M3×10 male-female, 5.5 hex, 8 mm thread | 12 | L298N (8), controller (4); glued into L1 | [AliExpress](https://www.aliexpress.com/w/wholesale-m3-nylon-standoff-male-female.html) |
-| Standoff M3×50 male-female, 5.5 hex | 4 | Columns L1–L2 | [AliExpress](https://www.aliexpress.com/w/wholesale-m3x50-standoff-male-female.html) |
-| Standoff M3×80 female-female, 5.5 hex | 4 | Columns L2–L3 | [AliExpress](https://www.aliexpress.com/w/wholesale-m3x80-standoff-female-female.html) |
-| Standoff M2.5×10 female-female, 5 hex | 4 | Raspberry Pi to L2 | [AliExpress](https://www.aliexpress.com/w/wholesale-m2.5x10-standoff-female-female.html) |
-| Standoff M2.5×24 male-female, 5 hex | 4 | Raspberry Pi → M.2 HAT+ | [AliExpress](https://www.aliexpress.com/w/wholesale-m2.5x24-standoff-male-female.html) |
-| Standoff M2.5×12 male-female, 5 hex | 4 | M.2 HAT+ → Power HAT | [AliExpress](https://www.aliexpress.com/w/wholesale-m2.5x12-standoff-male-female.html) |
-| Heat-set insert M3, L 5.7 mm, Ø 4.6 mm (brass) | 8 | Battery case: 4 on top, 4 below | [AliExpress](https://www.aliexpress.com/item/1005004317573745.html) |
+| Plastic standoff M3×10 male-female, 5.5 hex, 6–8 mm thread | 12 | L298N (8), controller (4); glued into L1 | [AliExpress](https://www.aliexpress.com/item/1005003338216829.html) |
+| Brass standoff M3×50 male-female, 5.5 hex | 4 | Columns L1–L2 | [AliExpress](https://www.aliexpress.com/item/1005008285877374.html) |
+| Plastic standoff M3×50 female-female, 5.5 hex | 4 | Columns L2–L3, lower part | [AliExpress](https://www.aliexpress.com/item/1005007503377074.html) |
+| Plastic standoff M3×30 male-female, 5.5 hex | 4 | Columns L2–L3, upper part | [AliExpress](https://www.aliexpress.com/item/1005003338216829.html) |
+| Plastic standoff M2.5×10 female-female, 5 hex | 4 | Raspberry Pi to L2 | [AliExpress](https://www.aliexpress.com/item/1005007503377074.html) |
+| Plastic standoff M2.5×24 male-female, 5 hex | 4 | Raspberry Pi → M.2 HAT+. M2.5×25 also works | [AliExpress](https://www.aliexpress.com/item/1005003338216829.html) |
+| Plastic standoff M2.5×12 male-female, 5 hex | 4 | M.2 HAT+ → Power HAT | [AliExpress](https://www.aliexpress.com/item/1005003338216829.html) |
+| Heat-set insert M3, L 5.7 mm, Ø 4.6 mm (brass) | 8 | Battery case: 4 on top, 4 below | [AliExpress](https://www.aliexpress.com/item/1005007763755345.html) |
+
+The plastic standoffs and screws are black nylon. Tighten them by hand: the M2.5 nylon thread
+strips easily.
 
 ## Wiring and consumables
 
@@ -90,7 +95,7 @@ are added separately.
 
 Plate L1 uses countersunk hex socket screws (ISO 10642). When tightened, the head presses its own
 countersink into the plywood and ends up flush with the plate, so the holes do not need to be
-countersunk. All other screws are pan head Phillips screws (ISO 7045, H recess). The motor module
+countersunk. All other screws are pan head Phillips screws (ISO 7045 or nylon GB818). The motor module
 screws (M3×5, M4×10, M4×4) come with the motors. Do not replace the M3×5 screws with longer ones:
 the thread in the motor face is only 3.6 mm deep.
 
@@ -98,6 +103,7 @@ the thread in the motor face is only 3.6 mm deep.
 
 - Awl or centre punch, drill, drill bits Ø1, Ø2.5, Ø3, Ø6.5, Ø10, Ø12;
 - jigsaw or needle file for the slots;
+- side cutters (to trim the GPIO header pins);
 - soldering iron with a heat-set insert tip;
 - Phillips screwdriver, 2 mm hex key (ISO 10642 M3), 5 and 5.5 mm wrenches (standoff hexes), hex key for M4;
 - multimeter.

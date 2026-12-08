@@ -93,9 +93,13 @@
     "l2": {
       "match": "^Level-2"
     },
-    "col80": {
-      "match": "Columns L2-L3",
-      "label": "M3×80"
+    "col23lo": {
+      "match": "Columns L2-L3.*FF_M3x50",
+      "label": "M3×50"
+    },
+    "col23up": {
+      "match": "Columns L2-L3.*MF_M3x30",
+      "label": "M3×30"
     },
     "plate3": {
       "match": "Level-3:1\\+Plywood-3"
@@ -411,19 +415,22 @@
       ],
       "new": {
         "l2": 40,
-        "col80": 80
+        "col23lo": 60,
+        "col23up": 110
       },
       "axesFrom": [
-        "col80"
+        "col23lo"
       ],
       "box": [
-        "col80"
+        "col23lo",
+        "col23up"
       ],
       "frame": [
         "plate1",
         "col50",
         "l2",
-        "col80"
+        "col23lo",
+        "col23up"
       ]
     },
     {
@@ -474,7 +481,8 @@
         "col50",
         "cs_col",
         "l2",
-        "col80"
+        "col23lo",
+        "col23up"
       ],
       "new": {
         "plate3": 40,
@@ -490,7 +498,8 @@
       ],
       "frame": [
         "l2",
-        "col80",
+        "col23lo",
+        "col23up",
         "plate3",
         "lidar",
         "scr_l3"

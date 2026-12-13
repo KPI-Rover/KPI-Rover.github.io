@@ -40,3 +40,20 @@ Excellent works from **Josh Newans**
 - https://www.state-machine.com/video-course 
 
     The course consists of focused, fast-paced, hands-on lessons that teach you how to program embedded microcontrollers in C. The course begins with the fundamentals, but gradually covers increasingly advanced concepts all the way to the contemporary modern embedded programming practice.
+
+## Competitions {#competitions}
+
+### The International Field Robot Event {#field-robot-event}
+Robotic platforms perform agricultural tasks in the field: soil tillage, plant recognition, automation of field work.
+- Homepage: https://fieldrobot.nl/event/
+- Rules: https://fieldrobot.nl/event/wp-content/uploads/2024/04/Rules_FRE24_V4.pdf
+
+<YouTubeVideo videoId="qs2i_1-Nnx4" />
+
+### International Space Robotics Competition & Conference {#space-robotics-competition}
+An international competition for robots that work in the extreme conditions of space. Participants design, build and test robots that perform tasks in hard-to-reach environments.
+- Homepage: https://roverchallenge.eu/
+- Rules: https://drive.google.com/file/d/1xE38onRLcnX6eMy2_pDTcPOu2DF1RJBu/view?usp=drive_link
+
+<YouTubeVideo videoId="2iLH5GjbJAs" />
+<YouTubeVideo videoId="om7flRTAnZc" />

@@ -3,11 +3,33 @@ sidebar_position: 1
 ---
 # About the project
 
-Do you think that making a robot is difficult and expensive? No, it’s not entirely true. Yes, creating a robot from scratch requires a lot of knowledge. But modern frameworks can significantly speed up this process. The most time and effort is spent creating a platform — the physical design of the robot, selecting or developing electronics, and setting up the first movements.
+KPI Rover is an open wheeled mobile robot platform on ROS 2 for teaching and research. The project is run at the Department of Computer Engineering, Faculty of Informatics and Computer Engineering, Igor Sikorsky Kyiv Polytechnic Institute. The mechanics, electronics and software can be reproduced from the documentation on this site.
 
-The goal of this project is to create a robot platform that can be easily repeated and assembled independently. Having a ready-made platform should lower the threshold for entering the exciting world of robotics. The complexity of the first steps can scare off many interested parties, but if a person has a platform that can work in just a few days, it will definitely attract more interested parties.
+## The problem it solves {#problem}
 
-Imagine: in a few days you assemble a robot that, like a robot vacuum cleaner, can map your house and move around it from point A to point B, avoiding obstacles. Interesting, right?
+In a student robotics project, most of the time goes not into algorithms but into the chassis, the electronics and getting the motors to turn. KPI Rover takes care of that part. You build the platform from the guide and go straight to navigation, SLAM or your own task.
 
-The next goal of this project is to create a student community around this platform that will develop it and carry out their own projects based on it, expanding and scaling its capabilities.
+## Platform {#platform}
 
+| Part | What is used |
+| --- | --- |
+| Chassis | Three plywood levels, 6 and 3 mm. Holes are drilled from 1:1 paper templates. |
+| Drive | 4 JGB37-520 gear motors with encoders, 87 mm wheels, up to ~4 km/h. |
+| Motor control | STM32 chassis controller (PWM, encoders, serial protocol) and 2 L298N drivers. |
+| Onboard computer | Raspberry Pi 5, SSD on an M.2 HAT+. |
+| Sensors | RPLIDAR C1 lidar. |
+| Power | 4 × 21700 battery (Molicel P45B) in a custom case. |
+| Software | ROS 2 Jazzy: robot description, ros2_control, localization, SLAM, navigation. |
+
+## Principles {#principles}
+
+- **Available parts.** Everything is sold in ordinary electronics shops. No machine tools or special tools are needed.
+- **One codebase for simulation and the robot.** The ROS 2 stack runs in Gazebo on a PC and on the Raspberry Pi without changes. Docker images are built for both.
+- **You can start without hardware.** Develop navigation and your own nodes in simulation, then move them to the robot.
+- **Open.** Code, models, templates and documentation are on GitHub.
+
+## Who it is for {#audience}
+
+- Students who want to work with ROS 2, SLAM and navigation on a real robot.
+- Teachers who need the same platform for lab work and course projects.
+- Teams looking for a base for their own project or for competitions.

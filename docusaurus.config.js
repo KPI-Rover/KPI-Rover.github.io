@@ -83,6 +83,13 @@ const config = {
             position: 'left',
             label: 'Платформа',
           },
+          {
+            type: 'html',
+            position: 'left',
+            className: 'navbar-ukraine',
+            value:
+              '<img src="/img/ua-flag.svg" alt="" width="30" height="20" /><span>Stand with Ukraine</span>',
+          },
           {type: 'localeDropdown', position: 'right'},
           {
             href: 'https://github.com/KPI-Rover',

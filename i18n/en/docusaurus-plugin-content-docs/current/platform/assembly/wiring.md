@@ -109,7 +109,7 @@ contacts as a "JST PH2.0 connector kit".
 5. Before the first power-on, check with a multimeter that each pin of the motor plug connects to the
    matching pin of the pigtail plug.
 
-The controller connectors are described in the [chassis controller requirements](../ecu/requirements-chassis-ecu-stm32.md).
+All controller connectors are described on the [Chassis Controller](../ecu.md#connectors) page.
 
 ## UART cable: chassis controller ↔ Raspberry Pi {#uart-cable}
 

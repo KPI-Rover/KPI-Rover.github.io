@@ -29,12 +29,12 @@ are added separately.
 
 | Part | Qty | Note | Where to buy |
 |---|---:|---|---|
-| [Chassis controller](../ecu/overview.md) | 1 | STM32F407G-DISC1 + expansion board | — |
+| [Chassis controller](../ecu.md) | 1 | Project board, version 2.0 | — |
 | Raspberry Pi 5 | 1 |  | — |
 | Raspberry Pi Active Cooler | 1 |  | — |
 | Raspberry Pi M.2 HAT+ | 1 |  | — |
 | NVMe SSD M.2 2230/2242 | 1 | Or a microSD card | — |
-| [Raspberry Pi Power HAT](../rpi_power_hat/overview.md) | 1 | Project board | — |
+| [Raspberry Pi Power HAT](../rpi_power_hat.md) | 1 | Project board | — |
 | GPIO 2×20 stacking header, extra tall (long pins) | 2 | Raspberry Pi → M.2 HAT+ → Power HAT. The pins of the lower one are trimmed, [see assembly](./raspberry-pi.md#4-gpio) | [AliExpress](https://www.aliexpress.com/item/1005008061199326.html) |
 | RPLIDAR C1 LiDAR | 1 | USB cable included | [AliExpress](https://www.aliexpress.com/item/1005006641728089.html) |
 

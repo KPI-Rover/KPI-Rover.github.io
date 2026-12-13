@@ -7,10 +7,6 @@
     "message": "System Overview",
     "description": "The label for category Огляд системи in sidebar tutorialSidebar"
   },
-  "sidebar.tutorialSidebar.category.Контролер шасі": {
-    "message": "Chassis Controller",
-    "description": "The label for category Контролер шасі in sidebar tutorialSidebar"
-  },
   "sidebar.tutorialSidebar.category.Raspberry Pi Power HAT": {
     "message": "Raspberry Pi Power HAT",
     "description": "The label for category Raspberry Pi Power HAT in sidebar tutorialSidebar"

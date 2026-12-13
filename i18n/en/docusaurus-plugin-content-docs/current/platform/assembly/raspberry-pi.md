@@ -77,7 +77,7 @@ the HAT+ on the M2.5×24 standoffs so that the pins of the upper GPIO header pas
 ![Step 6](/img/assembly/rpi/6-power-hat.png)
 
 Screw in four M2.5×12 male-female standoffs and mount the
-[Power HAT](../rpi_power_hat/overview.md) on top: its GPIO socket goes onto the pins of the upper
+[Power HAT](../rpi_power_hat.md) on top: its GPIO socket goes onto the pins of the upper
 header that stick out above the M.2 HAT+.
 
 ## 7. Screws {#7-screws}

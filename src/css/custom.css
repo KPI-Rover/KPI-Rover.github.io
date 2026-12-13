@@ -28,3 +28,23 @@
   --ifm-color-primary-lightest: #4fddbf;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
+
+/* «Stand with Ukraine» у навігаційній панелі, по центру вільного місця */
+.navbar__item.navbar-ukraine {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 auto;
+  padding: 0.3rem 0.9rem;
+  border-left: 4px solid #ffd700;
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-color-emphasis-100);
+  font-weight: var(--ifm-font-weight-bold);
+  white-space: nowrap;
+}
+.navbar-ukraine img {
+  flex: none;
+  width: 30px;
+  height: 20px;
+  box-shadow: 0 0 0 1px var(--ifm-color-emphasis-300);
+}

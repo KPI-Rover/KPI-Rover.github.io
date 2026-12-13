@@ -1,46 +1,8 @@
-import clsx from 'clsx';
-import Link from '@docusaurus/Link';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import Layout from '@theme/Layout';
-import HomepageFeatures from '@site/src/components/HomepageFeatures';
+import {Redirect} from '@docusaurus/router';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
-import Heading from '@theme/Heading';
-import Translate, {translate} from '@docusaurus/Translate';
-import styles from './index.module.css';
-
-function HomepageHeader() {
-  const {siteConfig} = useDocusaurusContext();
-  return (
-    <header className={clsx('hero hero--primary', styles.heroBanner)}>
-      <div className="container">
-        <Heading as="h1" className="hero__title">
-          {siteConfig.title}
-        </Heading>
-        <p className="hero__subtitle">
-          {translate({id: 'homepage.tagline', message: siteConfig.tagline})}
-        </p>
-        <div className={styles.buttons}>
-          <Link
-            className="button button--secondary button--lg"
-            to="https://github.com/orgs/KPI-Rover/discussions/11#discussion-7336225">
-            <Translate id="homepage.join">Приєднатись до проєкту</Translate>
-          </Link>
-        </div>
-      </div>
-    </header>
-  );
-}
-
+// The site has no separate landing page: the root opens "About the project".
+// useBaseUrl keeps the locale prefix, so /en/ goes to /en/docs/project/intro.
 export default function Home() {
-  const {siteConfig} = useDocusaurusContext();
-  return (
-    <Layout
-      title={siteConfig.title}
-      description={translate({id: 'homepage.tagline', message: siteConfig.tagline})}>
-      <HomepageHeader />
-      <main>
-        <HomepageFeatures />
-      </main>
-    </Layout>
-  );
+  return <Redirect to={useBaseUrl('/docs/project/intro')} />;
 }

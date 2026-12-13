@@ -29,12 +29,12 @@ title: Перелік деталей (BOM)
 
 | Деталь | К-сть | Примітка | Де купити |
 |---|---:|---|---|
-| [Контролер шасі](../ecu/overview.md) | 1 | STM32F407G-DISC1 + плата розширення | — |
+| [Контролер шасі](../ecu.md) | 1 | Плата проєкту, версія 2.0 | — |
 | Raspberry Pi 5 | 1 |  | — |
 | Raspberry Pi Active Cooler | 1 |  | — |
 | Raspberry Pi M.2 HAT+ | 1 |  | — |
 | NVMe SSD M.2 2230/2242 | 1 | Або карта microSD | — |
-| [Raspberry Pi Power HAT](../rpi_power_hat/overview.md) | 1 | Плата проєкту | — |
+| [Raspberry Pi Power HAT](../rpi_power_hat.md) | 1 | Плата проєкту | — |
 | Роз'єм GPIO 2×20 із довгими штирями (stacking header, extra tall) | 2 | Raspberry Pi → M.2 HAT+ → Power HAT. Штирі нижнього підрізаються, [див. збірку](./raspberry-pi.md#4-gpio) | [AliExpress](https://www.aliexpress.com/item/1005008061199326.html) |
 | LiDAR RPLIDAR C1 | 1 | Кабель USB у комплекті | [AliExpress](https://www.aliexpress.com/item/1005006641728089.html) |
 

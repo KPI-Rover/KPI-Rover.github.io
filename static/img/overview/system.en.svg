@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 810" width="1000" height="810">
+<defs><marker id="ad7261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d7261e"/></marker><marker id="sd7261e" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#d7261e"/></marker><marker id="a1f5fa8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker><marker id="s1f5fa8" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#1f5fa8"/></marker><marker id="a2e8b57" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2e8b57"/></marker><marker id="s2e8b57" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#2e8b57"/></marker></defs>
+<rect width="1000" height="810" rx="14" fill="#fff"/>
+<polyline points="250,70 298,70" fill="none" stroke="#d7261e" stroke-width="3" stroke-linejoin="round" marker-end="url(#ad7261e)"/>
+<polyline points="450,70 488,70" fill="none" stroke="#d7261e" stroke-width="3" stroke-linejoin="round" marker-end="url(#ad7261e)"/>
+<polyline points="615,125 615,170" fill="none" stroke="#d7261e" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="125,170 830,170" fill="none" stroke="#d7261e" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="125,170 125,218" fill="none" stroke="#d7261e" stroke-width="3" stroke-linejoin="round" marker-end="url(#ad7261e)"/>
+<polyline points="475,170 475,218" fill="none" stroke="#d7261e" stroke-width="3" stroke-linejoin="round" marker-end="url(#ad7261e)"/>
+<polyline points="830,170 830,218" fill="none" stroke="#d7261e" stroke-width="3" stroke-linejoin="round" marker-end="url(#ad7261e)"/>
+<polyline points="100,340 100,508" fill="none" stroke="#d7261e" stroke-width="3" stroke-linejoin="round" marker-end="url(#ad7261e)"/>
+<text x="110" y="430" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" text-anchor="start" font-weight="bold" fill="#d7261e">OUT1–4</text>
+<polyline points="338,280 233,280" fill="none" stroke="#1f5fa8" stroke-width="3" stroke-linejoin="round" marker-end="url(#a1f5fa8)"/>
+<text x="285" y="268" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#1f5fa8">PWM, F, R</text>
+<polyline points="230,570 500,570 500,342" fill="none" stroke="#1f5fa8" stroke-width="3" stroke-linejoin="round" marker-end="url(#a1f5fa8)"/>
+<text x="365" y="560" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#1f5fa8">encoders A/B</text>
+<polyline points="613,258 677,258" fill="none" stroke="#1f5fa8" stroke-width="3" stroke-linejoin="round" marker-end="url(#a1f5fa8)" marker-start="url(#s1f5fa8)"/>
+<text x="645" y="246" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" text-anchor="middle" font-weight="bold" fill="#1f5fa8">UART</text>
+<polyline points="830,508 830,452" fill="none" stroke="#1f5fa8" stroke-width="3" stroke-linejoin="round" marker-end="url(#a1f5fa8)" marker-start="url(#s1f5fa8)"/>
+<text x="842" y="486" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" text-anchor="start" font-weight="bold" fill="#1f5fa8">USB</text>
+<polyline points="677,420 565,420 565,648" fill="none" stroke="#2e8b57" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#a2e8b57)" marker-start="url(#s2e8b57)"/>
+<text x="578" y="520" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" text-anchor="start" font-weight="bold" fill="#2e8b57">Wi-Fi</text>
+<text x="578" y="540" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" text-anchor="start" font-weight="bold" fill="#2e8b57">ROS 2</text>
+<rect x="20" y="20" width="230" height="105" rx="8" fill="#f2f5f8" stroke="#6f7b86" stroke-width="1.5"/>
+<text x="135.0" y="57.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" text-anchor="middle" font-weight="bold" fill="#222">Battery 2S2P</text>
+<text x="135.0" y="79.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#555">4×21700 · 6.0–8.4 V</text>
+<text x="135.0" y="101.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#555">with BMS</text>
+<text x="242" y="37" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="end" font-weight="bold" fill="#6f7b86">L1</text>
+<rect x="300" y="30" width="150" height="80" rx="8" fill="#f2f5f8" stroke="#6f7b86" stroke-width="1.5"/>
+<text x="375.0" y="66.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" text-anchor="middle" font-weight="bold" fill="#222">Switch</text>
+<text x="375.0" y="88.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#555">MCR13</text>
+<text x="442" y="47" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="end" font-weight="bold" fill="#6f7b86">L1</text>
+<rect x="490" y="20" width="250" height="105" rx="8" fill="#f2f5f8" stroke="#6f7b86" stroke-width="1.5"/>
+<text x="615.0" y="57.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" text-anchor="middle" font-weight="bold" fill="#222">Splitter</text>
+<text x="615.0" y="79.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#555">SPL-82</text>
+<text x="615.0" y="101.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#555">2 in · 8 out</text>
+<text x="732" y="37" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="end" font-weight="bold" fill="#6f7b86">L1</text>
+<rect x="20" y="220" width="210" height="120" rx="8" fill="#f2f5f8" stroke="#6f7b86" stroke-width="1.5"/>
+<text x="125.0" y="276.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" text-anchor="middle" font-weight="bold" fill="#222">2 × L298N</text>
+<text x="125.0" y="298.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#555">motor drivers</text>
+<text x="222" y="237" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="end" font-weight="bold" fill="#6f7b86">L1</text>
+<rect x="340" y="220" width="270" height="120" rx="8" fill="#f2f5f8" stroke="#6f7b86" stroke-width="1.5"/>
+<text x="475.0" y="265.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" text-anchor="middle" font-weight="bold" fill="#222">Chassis controller</text>
+<text x="475.0" y="287.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#555">STM32F407</text>
+<text x="475.0" y="309.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#555">IMU MPU-6050</text>
+<text x="602" y="237" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="end" font-weight="bold" fill="#6f7b86">L1</text>
+<rect x="20" y="510" width="210" height="120" rx="8" fill="#f2f5f8" stroke="#6f7b86" stroke-width="1.5"/>
+<text x="125.0" y="544.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" text-anchor="middle" font-weight="bold" fill="#222">4 × motor</text>
+<text x="125.0" y="566.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#555">JGB37-520</text>
+<text x="125.0" y="588.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#555">with encoder</text>
+<text x="125.0" y="610.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#555">87 mm wheel</text>
+<text x="222" y="527" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="end" font-weight="bold" fill="#6f7b86">L1</text>
+<rect x="680" y="220" width="300" height="230" rx="8" fill="#e6ecf2" stroke="#6f7b86" stroke-width="1.5"/>
+<text x="972" y="237" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="end" font-weight="bold" fill="#6f7b86">L2</text>
+<rect x="694" y="242" width="272" height="62" rx="8" fill="#fff" stroke="#6f7b86" stroke-width="1.5"/>
+<text x="830.0" y="269.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" text-anchor="middle" font-weight="bold" fill="#222">Power HAT</text>
+<text x="830.0" y="291.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#555">5 V via 40-pin</text>
+<rect x="694" y="312" width="272" height="62" rx="8" fill="#fff" stroke="#6f7b86" stroke-width="1.5"/>
+<text x="830.0" y="339.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" text-anchor="middle" font-weight="bold" fill="#222">Raspberry Pi 5</text>
+<text x="830.0" y="361.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#555">ROS 2 Jazzy</text>
+<rect x="694" y="382" width="272" height="54" rx="8" fill="#fff" stroke="#6f7b86" stroke-width="1.5"/>
+<text x="830.0" y="416.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" text-anchor="middle" font-weight="bold" fill="#222">M.2 HAT+ · SSD</text>
+<rect x="680" y="510" width="300" height="90" rx="8" fill="#f2f5f8" stroke="#6f7b86" stroke-width="1.5"/>
+<text x="830.0" y="551.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" text-anchor="middle" font-weight="bold" fill="#222">RPLIDAR C1</text>
+<text x="830.0" y="573.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#555">lidar</text>
+<text x="972" y="527" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="end" font-weight="bold" fill="#6f7b86">L3</text>
+<rect x="340" y="650" width="270" height="90" rx="8" fill="#f2f5f8" stroke="#6f7b86" stroke-width="1.5"/>
+<text x="475.0" y="691.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" text-anchor="middle" font-weight="bold" fill="#222">PC</text>
+<text x="475.0" y="713.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="normal" fill="#555">RViz, Gazebo, development</text>
+<text x="602" y="667" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="end" font-weight="bold" fill="#6f7b86">external</text>
+<line x1="20" y1="785" x2="60" y2="785" stroke="#d7261e" stroke-width="3"/>
+<text x="70" y="791" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#555">power</text>
+<line x1="270" y1="785" x2="310" y2="785" stroke="#1f5fa8" stroke-width="3"/>
+<text x="320" y="791" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#555">control and data</text>
+<line x1="520" y1="785" x2="560" y2="785" stroke="#2e8b57" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="570" y="791" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#555">network</text>
+<text x="980" y="791" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" text-anchor="end" font-weight="normal" fill="#555">L1 / L2 / L3 — level</text>
+</svg>

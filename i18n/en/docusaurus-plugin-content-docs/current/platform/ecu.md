@@ -13,7 +13,7 @@ for six servos, a CAN interface, inputs for two ultrasonic sensors and a connect
 devices.
 
 :::warning Board in development
-This page describes version 2.0 from the `stm32-main` branch of the [ecu_hw](https://github.com/KPI-Rover/ecu_hw/tree/stm32-main)
+This page describes version 2.0 (tag `v2.0.1`) from the [ecu_hw](https://github.com/KPI-Rover/ecu_hw/tree/v2.0.1)
 repository. The firmware in [ecu_sw](https://github.com/KPI-Rover/ecu_sw) is still built for the
 STM32F407G-DISC1 development board. Version 2.0 uses different microcontroller pins, so the firmware
 still has to be ported to it.
@@ -100,16 +100,16 @@ Documents:
 
 ## Files {#files}
 
-Everything is in the [ecu_hw](https://github.com/KPI-Rover/ecu_hw/tree/stm32-main) repository, branch `stm32-main`.
+Everything is in the [ecu_hw](https://github.com/KPI-Rover/ecu_hw/tree/v2.0.1) repository, tag `v2.0.1`.
 
 | File | Contents |
 | --- | --- |
-| [docs/requirements.md](https://github.com/KPI-Rover/ecu_hw/blob/stm32-main/docs/requirements.md) | Board requirements |
-| [docs/pinout.md](https://github.com/KPI-Rover/ecu_hw/blob/stm32-main/docs/pinout.md) | Microcontroller pins and PCA9685 channels |
-| [docs/mcu_pinout.ioc](https://github.com/KPI-Rover/ecu_hw/blob/stm32-main/docs/mcu_pinout.ioc) | STM32CubeMX pin configuration |
-| [chassis_controller.kicad_sch](https://github.com/KPI-Rover/ecu_hw/blob/stm32-main/chassis_controller.kicad_sch) | Schematic, KiCad |
-| [chassis_controller.kicad_pcb](https://github.com/KPI-Rover/ecu_hw/blob/stm32-main/chassis_controller.kicad_pcb) | PCB layout, KiCad |
-| [fabrication/](https://github.com/KPI-Rover/ecu_hw/tree/stm32-main/fabrication) | Gerber archive and bill of materials with LCSC codes |
+| [docs/requirements.md](https://github.com/KPI-Rover/ecu_hw/blob/v2.0.1/docs/requirements.md) | Board requirements |
+| [docs/pinout.md](https://github.com/KPI-Rover/ecu_hw/blob/v2.0.1/docs/pinout.md) | Microcontroller pins and PCA9685 channels |
+| [docs/mcu_pinout.ioc](https://github.com/KPI-Rover/ecu_hw/blob/v2.0.1/docs/mcu_pinout.ioc) | STM32CubeMX pin configuration |
+| [chassis_controller.kicad_sch](https://github.com/KPI-Rover/ecu_hw/blob/v2.0.1/chassis_controller.kicad_sch) | Schematic, KiCad |
+| [chassis_controller.kicad_pcb](https://github.com/KPI-Rover/ecu_hw/blob/v2.0.1/chassis_controller.kicad_pcb) | PCB layout, KiCad |
+| [ecu_hw-v2.0.1.zip](https://github.com/KPI-Rover/ecu_hw/releases/tag/v2.0.1) | Gerber archive and bill of materials with LCSC codes |
 
 The first board version, an expansion board for the STM32F407G-DISC1, is in the
 [disco-main](https://github.com/KPI-Rover/ecu_hw/tree/disco-main) branch.

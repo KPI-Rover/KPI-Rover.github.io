@@ -12,7 +12,7 @@ description: Плата контролера шасі KPI Rover на STM32F407 �
 інтерфейс CAN, входи для двох ультразвукових датчиків і роз'єм для зовнішніх пристроїв I2C.
 
 :::warning Плата в розробці
-Опис відповідає версії 2.0 з гілки `stm32-main` репозиторію [ecu_hw](https://github.com/KPI-Rover/ecu_hw/tree/stm32-main).
+Опис відповідає версії 2.0 (тег `v2.0.1`) з репозиторію [ecu_hw](https://github.com/KPI-Rover/ecu_hw/tree/v2.0.1).
 Прошивка в [ecu_sw](https://github.com/KPI-Rover/ecu_sw) поки зібрана для налагоджувальної плати
 STM32F407G-DISC1. На версії 2.0 інші виводи мікроконтролера, тож прошивку для неї ще треба перенести.
 :::
@@ -99,16 +99,16 @@ Raspberry Pi. Документи (англійською):
 
 ## Файли {#files}
 
-Усе зберігається в репозиторії [ecu_hw](https://github.com/KPI-Rover/ecu_hw/tree/stm32-main), гілка `stm32-main`.
+Усе зберігається в репозиторії [ecu_hw](https://github.com/KPI-Rover/ecu_hw/tree/v2.0.1), тег `v2.0.1`.
 
 | Файл | Що містить |
 | --- | --- |
-| [docs/requirements.md](https://github.com/KPI-Rover/ecu_hw/blob/stm32-main/docs/requirements.md) | Вимоги до плати (англійською) |
-| [docs/pinout.md](https://github.com/KPI-Rover/ecu_hw/blob/stm32-main/docs/pinout.md) | Виводи мікроконтролера й канали PCA9685 (англійською) |
-| [docs/mcu_pinout.ioc](https://github.com/KPI-Rover/ecu_hw/blob/stm32-main/docs/mcu_pinout.ioc) | Конфігурація виводів для STM32CubeMX |
-| [chassis_controller.kicad_sch](https://github.com/KPI-Rover/ecu_hw/blob/stm32-main/chassis_controller.kicad_sch) | Схема, KiCad |
-| [chassis_controller.kicad_pcb](https://github.com/KPI-Rover/ecu_hw/blob/stm32-main/chassis_controller.kicad_pcb) | Друкована плата, KiCad |
-| [fabrication/](https://github.com/KPI-Rover/ecu_hw/tree/stm32-main/fabrication) | Gerber-архів і перелік компонентів з кодами LCSC |
+| [docs/requirements.md](https://github.com/KPI-Rover/ecu_hw/blob/v2.0.1/docs/requirements.md) | Вимоги до плати (англійською) |
+| [docs/pinout.md](https://github.com/KPI-Rover/ecu_hw/blob/v2.0.1/docs/pinout.md) | Виводи мікроконтролера й канали PCA9685 (англійською) |
+| [docs/mcu_pinout.ioc](https://github.com/KPI-Rover/ecu_hw/blob/v2.0.1/docs/mcu_pinout.ioc) | Конфігурація виводів для STM32CubeMX |
+| [chassis_controller.kicad_sch](https://github.com/KPI-Rover/ecu_hw/blob/v2.0.1/chassis_controller.kicad_sch) | Схема, KiCad |
+| [chassis_controller.kicad_pcb](https://github.com/KPI-Rover/ecu_hw/blob/v2.0.1/chassis_controller.kicad_pcb) | Друкована плата, KiCad |
+| [ecu_hw-v2.0.1.zip](https://github.com/KPI-Rover/ecu_hw/releases/tag/v2.0.1) | Gerber-архів і перелік компонентів з кодами LCSC |
 
 Перша версія плати, розширення для STM32F407G-DISC1, лежить у гілці
 [disco-main](https://github.com/KPI-Rover/ecu_hw/tree/disco-main).
